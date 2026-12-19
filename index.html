@@ -71,7 +71,7 @@ body{display:flex;flex-direction:column}
 /* LARGE PANNABLE COMMAND MAP */
 .map-frame{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .map-frame.is-dragging{cursor:grabbing}
-.map-world{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;transform:translate3d(var(--pan-x,0px),var(--pan-y,0px),0) scale(var(--zoom,1.32));will-change:transform}
+.map-world{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;transform:translate3d(var(--pan-x,0px),var(--pan-y,0px),0) scale(var(--zoom,2.5));will-change:transform}
 .map-world .map-img{object-fit:fill;pointer-events:none}
 .map-world .overlay{touch-action:none}
 .map-controls{position:absolute;z-index:7;left:12px;top:12px;display:flex;gap:5px}
@@ -129,8 +129,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remo
 (function(){
  const frame=document.querySelector('.map-frame'),world=document.getElementById('mapWorld');
  if(!frame||!world)return;
- let scale=1.32,x=0,y=0,pointers=new Map(),drag=null,pinch=null,moved=false,suppressClick=false;
- const min=1,max=3.2;
+ let scale=2.5,x=0,y=0,pointers=new Map(),drag=null,pinch=null,moved=false,suppressClick=false;
+ const min=1,max=4.8;
  function bounds(){const r=frame.getBoundingClientRect(),limX=Math.max(0,r.width*(scale-1)/2),limY=Math.max(0,r.height*(scale-1)/2);x=Math.max(-limX,Math.min(limX,x));y=Math.max(-limY,Math.min(limY,y));}
  function render(){bounds();world.style.setProperty('--zoom',scale);world.style.setProperty('--pan-x',x+'px');world.style.setProperty('--pan-y',y+'px');}
  function zoomAt(next,cx,cy){const r=frame.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,ns=Math.max(min,Math.min(max,next)),ratio=ns/scale;x=px-(px-x)*ratio;y=py-(py-y)*ratio;scale=ns;render();}
@@ -154,7 +154,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remo
  const center=()=>{const r=frame.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
  document.getElementById('zoomIn').addEventListener('click',()=>zoomAt(scale*1.2,...center()));
  document.getElementById('zoomOut').addEventListener('click',()=>zoomAt(scale/1.2,...center()));
- document.getElementById('zoomReset').addEventListener('click',()=>{scale=1.32;x=0;y=0;render();});
+ document.getElementById('zoomReset').addEventListener('click',()=>{scale=2.5;x=0;y=0;render();});
  render();
 })();
 </script>
