@@ -10,10 +10,10 @@ body{background:radial-gradient(ellipse at 50% 40%,#34423d 0,#111a1a 70%);displa
 .topright{font:9px PixMono;color:#9aa8a1;letter-spacing:1px}.lamp{color:#63c99a}
 .room{flex:1;min-height:0;padding:clamp(10px,2.2vw,28px);display:grid;place-items:center;position:relative}
 .room:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 90px),radial-gradient(ellipse at center,#ffffff08,transparent 65%);pointer-events:none}
-.desk{width:min(1500px,100%);height:100%;max-height:850px;position:relative;padding:clamp(10px,1.7vw,24px);border:clamp(8px,1.2vw,17px) solid #493a29;border-radius:9px;background:linear-gradient(145deg,#604a32,#30251c 34%,#4c3927 68%,#251e18);box-shadow:0 28px 70px #000b,inset 0 0 0 2px #b69a6c66,inset 0 0 24px #000b}
+.desk{width:min(1500px,100%,calc((100vh - 120px)*1.72));aspect-ratio:16/9;height:auto;max-height:none;position:relative;padding:clamp(10px,1.7vw,24px);border:clamp(8px,1.2vw,17px) solid #493a29;border-radius:9px;background:linear-gradient(145deg,#604a32,#30251c 34%,#4c3927 68%,#251e18);box-shadow:0 28px 70px #000b,inset 0 0 0 2px #b69a6c66,inset 0 0 24px #000b}
 .desk:before{content:"";position:absolute;inset:-7px;border:1px solid #d2b77d55;border-radius:4px;pointer-events:none}
 .table-head{height:35px;display:flex;justify-content:space-between;align-items:center;padding:0 5px 10px;color:#d0c4a8;font:9px PixMono;letter-spacing:1.1px}
-.map-frame{height:calc(100% - 35px);position:relative;background:#0b1518;border:7px solid #222b29;box-shadow:inset 0 0 0 1px #8f9c8e,0 7px 22px #000a;overflow:hidden}
+.map-frame{height:auto;flex:1;min-height:0;position:relative;background:#0b1518;border:7px solid #222b29;box-shadow:inset 0 0 0 1px #8f9c8e,0 7px 22px #000a;overflow:hidden}
 .map-img{position:absolute;width:100%;height:100%;inset:0;object-fit:fill;display:block;filter:contrast(1.03) saturate(.92)}
 .overlay{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .zone{fill:#29d4ca08;stroke:#39d2c7;stroke-width:3;stroke-dasharray:10 8;opacity:.3;cursor:pointer;transition:.18s;vector-effect:non-scaling-stroke}
@@ -26,7 +26,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#34423d 0,#111a1a 70%);displa
 .report .code{font:8px PixMono;color:var(--cyan);letter-spacing:1px}.report h2{font:15px Pix;margin:10px 0 7px;color:#e5d5ad}.report p{font-size:11px;line-height:1.65;color:#bdc8c1;margin:0 0 9px}.report .status{font:9px PixMono;color:#d3b87d;border-top:1px solid #65766c55;padding-top:8px}.close{position:absolute;right:8px;top:7px;border:0;background:none;color:#aebdb6;font-size:18px;cursor:pointer}
 .bottom{height:36px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#090f11;border-top:1px solid #34423e;color:#81918a;font:8px PixMono;letter-spacing:.7px}
 .bottom b{color:var(--gold);font-weight:normal}.hint{color:#7caaa2}
-@media(max-width:700px){.top{height:48px;padding:0 12px}.topright{font-size:7px}.room{padding:9px 5px}.desk{padding:7px;border-width:8px;max-height:72vh}.table-head{font-size:7px;height:28px}.map-frame{height:calc(100% - 28px);border-width:4px}.report{right:8px;top:8px;width:min(260px,72%);padding:12px}.report h2{font-size:13px}.report p{font-size:10px}.bottom{height:32px;padding:0 10px;font-size:7px}}
+@media(max-width:700px){.top{height:48px;padding:0 12px}.topright{font-size:7px}.room{padding:9px 5px}.desk{width:min(100%,calc((100vh - 96px)*1.72));aspect-ratio:16/9;height:auto;padding:7px;border-width:8px}.table-head{font-size:7px;height:28px;flex:none}.map-frame{height:auto;flex:1;min-height:0;border-width:4px}.report{right:8px;top:8px;width:min(260px,72%);padding:12px}.report h2{font-size:13px}.report p{font-size:10px}.bottom{height:32px;padding:0 10px;font-size:7px}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark"><span>С</span></div><div><strong>СТАВКА</strong><small>RUSSIAN HIGH COMMAND · WAR ROOM</small></div></div><div class="topright"><span class="lamp">●</span> SECURE ROOM　/　MOSCOW　/　SESSION 01</div></header>
 <main class="room"><section class="desk"><div class="table-head"><span>ГЕНЕРАЛЬНЫЙ ШТАБ　/　COMMANDERS' MAP TABLE</span><span>THE FIRST EUROPEAN WAR</span></div>
