@@ -9,7 +9,18 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d10}
 body{width:100vw;height:100vh;height:100dvh}
-.full-map{display:block;width:100vw;height:100vh;height:100dvh;object-fit:contain;border:0;margin:0;padding:0;user-select:none;-webkit-user-drag:none}
+.full-map{position:absolute;display:block;left:0;top:0;width:100vw;height:100vh;height:100dvh;object-fit:fill;border:0;margin:0;padding:0;user-select:none;-webkit-user-drag:none}
+@media (orientation:portrait){
+ .full-map{
+  width:100vh;
+  height:100vw;
+  height:100dvw;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) rotate(90deg);
+  transform-origin:center center;
+ }
+}
 </style>
 </head>
 <body>
