@@ -33,53 +33,43 @@
 </head>
 <body>
 <main id="screen">
-  <video id="footage" playsinline muted></video><div id="shade"></div>
+  <video id="footage" playsinline muted preload="auto"></video><div id="shade"></div>
   <header class="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
   <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
   <div class="caption" id="caption"></div>
-  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">NO MEDIA LOADED</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute">MUSIC: ON</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button><button class="control" id="settings">MEDIA</button></div><div class="speechControls"><select id="speechSegment" aria-label="Speech excerpt"><option value="intro">INTRO · 00:00–00:22</option><option value="context">CONTEXT · 16:50–17:17</option><option value="announcement" selected>ANNOUNCEMENT · 20:24–21:03</option><option value="closing">CLOSING · 25:14–25:26</option></select><button class="control" id="speechPlay">PLAY SPEECH</button><button class="control" id="speechStop">STOP SPEECH</button><span class="speechStatus" id="speechStatus">SPEECH READY · CC BY 4.0</span></div></footer>
+  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">TO SERVE RUSSIA · SCP-5000</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute">MUSIC: ON</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button></div><div class="speechControls"><select id="speechSegment" aria-label="Speech excerpt"><option value="intro">INTRO · 00:00–00:22</option><option value="context">CONTEXT · 16:50–17:17</option><option value="announcement" selected>ANNOUNCEMENT · 20:24–21:03</option><option value="closing">CLOSING · 25:14–25:26</option></select><button class="control" id="speechPlay">PLAY SPEECH</button><button class="control" id="speechStop">STOP SPEECH</button><span class="speechStatus" id="speechStatus">SPEECH READY · CC BY 4.0</span></div></footer>
 </main>
 <section id="setup">
  <div class="setupCard">
   <h2>THE FIRST EUROPEAN WAR</h2>
-  <p class="sub">A TFR cinematic archive. Load the soundtrack, battle footage and announcement audio from your device to assemble the presentation.</p>
-  <div class="fields">
-   <div class="field wide"><label>01 — MAIN SOUNDTRACK · MP3 / WAV</label><input id="musicFile" type="file" accept="audio/*"><div class="hint">Select the supplied “To Serve Russia – SCP-5000” audio file.</div></div>
-   <div class="field wide"><label>02 — ARCHIVE FOOTAGE · KEY CLIP (21 SEC)</label><input id="videoFiles" type="file" accept="video/*" multiple><div class="hint">The supplied 21-second clip is a short archive excerpt. Select it here from your device; additional clips can be added and will play in order. The Library copy is private and is not automatically hosted on this public site.</div><div class="credit">Original post: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>. Clip is presented as user-supplied archival footage; no tactical analysis.</div></div>
-   <div class="field wide"><label>03 — OFFICIAL ANNOUNCEMENT / SPEECH AUDIO · OPTIONAL</label><input id="speechFile" type="file" accept="audio/*"><div class="hint">Optional: upload your own speech audio. If left empty, the Wikimedia Commons original recording is used. Choose a preset excerpt below during playback.</div></div>
-  </div>
+  <p class="sub">TFR cinematic archive · Russian High Command</p>
+  <div class="field wide"><label>ARCHIVE FOOTAGE</label><div class="hint">Source clip is embedded in the presentation and plays silently.</div><div class="credit">Original post: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>.</div></div>
+  <div class="field wide"><label>SOUNDTRACK</label><div class="hint">To Serve Russia · SCP-5000. The soundtrack is the only audio track played by this presentation.</div></div>
   <button class="start" id="begin">START PRESENTATION</button>
-  <p class="notice">Music and footage are loaded locally and are not uploaded. If no speech file is selected, the player streams the original 2022 recording from Wikimedia Commons. This is a real historical speech, not a TFR in-universe announcement.</p><p class="credit">Speech source: Kremlin.ru via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Voice_of_Vladimir_Putin_(24.2.2022).ogg" target="_blank" rel="noopener">original recording</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. No changes to the source recording; playback is excerpted by time range.</p>
+  <p class="notice">Press START to begin. The video’s original sound is muted; only the supplied soundtrack is audible. Browsers require this first click before audio can play.</p>
  </div>
 </section>
-<audio id="music" loop></audio><audio id="speech"></audio>
+<audio id="music" loop></audio>
 <script>
 const $=id=>document.getElementById(id);
-const video=$('footage'),music=$('music'),speech=$('speech');
-let clips=[],clipIndex=0,playing=false,musicUrl='',speechUrl='',clipUrls=[],raf=0,speechEnd=0,speechPending=false;
-const SPEECH_SOURCE="https://commons.wikimedia.org/wiki/Special:Redirect/file/Voice_of_Vladimir_Putin_(24.2.2022).ogg";
-const SPEECH_SEGMENTS={intro:{start:0,end:22.3,label:"INTRO"},context:{start:1010.57,end:1037.51,label:"CONTEXT"},announcement:{start:1224.285,end:1263.764,label:"ANNOUNCEMENT"},closing:{start:1514.837,end:1525.996,label:"CLOSING"}};
+const video=$('footage'),music=$('music');
+const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4",MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6.mp3";
+let playing=false,raf=0;
 const fmt=t=>{if(!Number.isFinite(t))return'00:00';let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 function setProgress(){const d=music.duration||0,t=music.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
-function playClip(i){if(!clips.length){video.style.opacity=0;return}clipIndex=(i+clips.length)%clips.length;video.src=clipUrls[clipIndex];video.load();video.play().then(()=>video.style.opacity=1).catch(()=>{});$('chapter').textContent=String(clipIndex+1).padStart(2,'0')+' / '+String(clips.length).padStart(2,'0')}
-video.addEventListener('ended',()=>{if(playing)playClip(clipIndex+1)});
-$('begin').addEventListener('click',()=>{
- const mf=$('musicFile').files[0];if(!mf){alert('먼저 배경 음악 파일을 선택해 주세요.');return}
- musicUrl=URL.createObjectURL(mf);music.src=musicUrl;$('trackName').textContent=mf.name;
- clips=Array.from($('videoFiles').files);clipUrls=clips.map(f=>URL.createObjectURL(f));
- const sf=$('speechFile').files[0];speechUrl=sf?URL.createObjectURL(sf):SPEECH_SOURCE;speech.src=speechUrl;speech.load();
- $('setup').style.display='none';$('title').style.opacity=1;
- music.play().then(()=>{playing=true;$('play').textContent='PAUSE';$('title').style.opacity=0;if(clips.length)playClip(0);raf=requestAnimationFrame(setProgress)}).catch(()=>{});
+$('begin').addEventListener('click',async()=>{
+ video.muted=true;video.volume=0;video.src=VIDEO_SOURCE;music.src=MUSIC_SOURCE;
+ $('setup').style.display='none';$('title').style.opacity=0;
+ try{await music.play();playing=true;$('play').textContent='PAUSE';await video.play();video.style.opacity=1;raf=requestAnimationFrame(setProgress)}
+ catch(e){$('setup').style.display='grid';alert('재생을 시작하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 START를 눌러 주세요.')}
 });
-$('play').addEventListener('click',()=>{if(!music.src)return;if(playing){music.pause();video.pause();speech.pause();playing=false;$('play').textContent='PLAY';$('speechStatus').textContent="SPEECH PAUSED";cancelAnimationFrame(raf)}else{music.play();if(clips.length)video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}});
-async function playSpeechSegment(){const seg=SPEECH_SEGMENTS[$('speechSegment').value];if(!speech.src)return;try{if(speech.readyState<1)await new Promise((resolve,reject)=>{speech.addEventListener("loadedmetadata",resolve,{once:true});speech.addEventListener("error",reject,{once:true})});speech.pause();speech.currentTime=seg.start;speechEnd=seg.end;speechPending=true;await speech.play();speechPending=false;$("speechStatus").textContent="PLAYING · "+seg.label+" · "+fmt(seg.start)+"–"+fmt(seg.end)}catch(e){$("speechStatus").textContent="SPEECH SOURCE UNAVAILABLE · CHECK CONNECTION"}}
-speech.addEventListener("timeupdate",()=>{if(speechEnd&&speech.currentTime>=speechEnd){speech.pause();speech.currentTime=speechEnd;speechEnd=0;$("speechStatus").textContent="EXCERPT COMPLETE"}});speech.addEventListener("ended",()=>{$("speechStatus").textContent="SPEECH ENDED"});speech.addEventListener("error",()=>{$("speechStatus").textContent="SPEECH LOAD ERROR · TRY AGAIN"});$("speechPlay").addEventListener("click",playSpeechSegment);$("speechStop").addEventListener("click",()=>{speech.pause();speech.currentTime=0;speechEnd=0;$("speechStatus").textContent="SPEECH STOPPED"});
+$('play').addEventListener('click',async()=>{if(!music.src)return;if(playing){music.pause();video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{await music.play();await video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){}}});
 $('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='MUSIC: '+(music.muted?'OFF':'ON')});
 $('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();music.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration});
 $('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
-$('settings').addEventListener('click',()=>{$('setup').style.display='grid'});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('setup').style.display==='none'){e.preventDefault();$('play').click()}});
 music.addEventListener('loadedmetadata',()=>{$('clock').textContent='00:00 / '+fmt(music.duration)});
+video.addEventListener('error',()=>{$('trackName').textContent='VIDEO LOAD ERROR'});
 </script>
 </body>
 </html>
