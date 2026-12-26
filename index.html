@@ -26,7 +26,7 @@
 .setupCard h2{font-size:clamp(22px,4vw,36px);letter-spacing:.08em;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 25px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{border:1px solid var(--line);padding:14px;background:#10191e;min-width:0}.field.wide{grid-column:1/-1}.field label{display:block;font-size:10px;letter-spacing:.18em;color:#c1cccc;margin-bottom:10px}.field input{width:100%;font-size:12px;color:#dfe6e6}.hint{font-size:11px;color:#829194;line-height:1.5;margin-top:8px}
 .start{margin-top:20px;width:100%;padding:15px;background:#8f2029;border:0;color:white;font-weight:700;letter-spacing:.2em;cursor:pointer}.start:hover{background:#b52c32}
-.notice{font-size:11px;color:#9ba9aa;line-height:1.55;margin-top:16px}
+.notice{font-size:11px;color:#9ba9aa;line-height:1.55;margin-top:16px}\n.speechControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.speechControls select{max-width:270px;min-width:190px;background:#10191e;color:#e9eeee;border:1px solid var(--line);padding:9px;font-size:11px}.speechStatus{font-size:10px;color:#aebaba;letter-spacing:.08em}.credit{font-size:10px;color:#839091;line-height:1.5;margin-top:8px}.credit a{color:#c7d2d2}
 @media(max-width:600px){.top{padding:18px 18px}.centerTitle{left:7vw;top:37%}.bottom{padding:14px 18px 20px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.live{font-size:9px}.caption{bottom:20%}}
 </style>
 </head>
@@ -36,7 +36,7 @@
   <header class="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
   <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
   <div class="caption" id="caption"></div>
-  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">NO MEDIA LOADED</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute">MUSIC: ON</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button><button class="control" id="settings">MEDIA</button></div></footer>
+  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">NO MEDIA LOADED</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute">MUSIC: ON</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button><button class="control" id="settings">MEDIA</button></div><div class="speechControls"><select id="speechSegment" aria-label="Speech excerpt"><option value="intro">INTRO · 00:00–00:22</option><option value="context">CONTEXT · 16:50–17:17</option><option value="announcement" selected>ANNOUNCEMENT · 20:24–21:03</option><option value="closing">CLOSING · 25:14–25:26</option></select><button class="control" id="speechPlay">PLAY SPEECH</button><button class="control" id="speechStop">STOP SPEECH</button><span class="speechStatus" id="speechStatus">SPEECH READY · CC BY 4.0</span></div></footer>
 </main>
 <section id="setup">
  <div class="setupCard">
@@ -45,17 +45,17 @@
   <div class="fields">
    <div class="field wide"><label>01 — MAIN SOUNDTRACK · MP3 / WAV</label><input id="musicFile" type="file" accept="audio/*"><div class="hint">Select the supplied “To Serve Russia – SCP-5000” audio file.</div></div>
    <div class="field wide"><label>02 — BATTLE FOOTAGE · MULTIPLE VIDEO FILES</label><input id="videoFiles" type="file" accept="video/*" multiple><div class="hint">Choose clips in the order you want them to appear. They will play sequentially.</div></div>
-   <div class="field wide"><label>03 — OFFICIAL ANNOUNCEMENT / SPEECH AUDIO · OPTIONAL</label><input id="speechFile" type="file" accept="audio/*"><div class="hint">Optional separate speech track. It can be started and paused independently during playback.</div></div>
+   <div class="field wide"><label>03 — OFFICIAL ANNOUNCEMENT / SPEECH AUDIO · OPTIONAL</label><input id="speechFile" type="file" accept="audio/*"><div class="hint">Optional: upload your own speech audio. If left empty, the Wikimedia Commons original recording is used. Choose a preset excerpt below during playback.</div></div>
   </div>
   <button class="start" id="begin">START PRESENTATION</button>
-  <p class="notice">This first build loads media locally in your browser; selected files are not uploaded. For a public GitHub Pages release, the soundtrack, footage and speech recordings must be added to the repository with appropriate usage rights.</p>
+  <p class="notice">Music and footage are loaded locally and are not uploaded. If no speech file is selected, the player streams the original 2022 recording from Wikimedia Commons. This is a real historical speech, not a TFR in-universe announcement.</p><p class="credit">Speech source: Kremlin.ru via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Voice_of_Vladimir_Putin_(24.2.2022).ogg" target="_blank" rel="noopener">original recording</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. No changes to the source recording; playback is excerpted by time range.</p>
  </div>
 </section>
 <audio id="music" loop></audio><audio id="speech"></audio>
 <script>
 const $=id=>document.getElementById(id);
 const video=$('footage'),music=$('music'),speech=$('speech');
-let clips=[],clipIndex=0,playing=false,musicUrl='',speechUrl='',clipUrls=[],raf=0;
+let clips=[],clipIndex=0,playing=false,musicUrl='',speechUrl='',clipUrls=[],raf=0,speechEnd=0,speechPending=false;\nconst SPEECH_SOURCE="https://commons.wikimedia.org/wiki/Special:Redirect/file/Voice_of_Vladimir_Putin_(24.2.2022).ogg";\nconst SPEECH_SEGMENTS={intro:{start:0,end:22.3,label:"INTRO"},context:{start:1010.57,end:1037.51,label:"CONTEXT"},announcement:{start:1224.285,end:1263.764,label:"ANNOUNCEMENT"},closing:{start:1514.837,end:1525.996,label:"CLOSING"}};
 const fmt=t=>{if(!Number.isFinite(t))return'00:00';let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 function setProgress(){const d=music.duration||0,t=music.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
 function playClip(i){if(!clips.length){video.style.opacity=0;return}clipIndex=(i+clips.length)%clips.length;video.src=clipUrls[clipIndex];video.load();video.play().then(()=>video.style.opacity=1).catch(()=>{});$('chapter').textContent=String(clipIndex+1).padStart(2,'0')+' / '+String(clips.length).padStart(2,'0')}
@@ -64,11 +64,11 @@ $('begin').addEventListener('click',()=>{
  const mf=$('musicFile').files[0];if(!mf){alert('먼저 배경 음악 파일을 선택해 주세요.');return}
  musicUrl=URL.createObjectURL(mf);music.src=musicUrl;$('trackName').textContent=mf.name;
  clips=Array.from($('videoFiles').files);clipUrls=clips.map(f=>URL.createObjectURL(f));
- const sf=$('speechFile').files[0];if(sf){speechUrl=URL.createObjectURL(sf);speech.src=speechUrl}
+ const sf=$('speechFile').files[0];speechUrl=sf?URL.createObjectURL(sf):SPEECH_SOURCE;speech.src=speechUrl;speech.load();
  $('setup').style.display='none';$('title').style.opacity=1;
  music.play().then(()=>{playing=true;$('play').textContent='PAUSE';$('title').style.opacity=0;if(clips.length)playClip(0);raf=requestAnimationFrame(setProgress)}).catch(()=>{});
 });
-$('play').addEventListener('click',()=>{if(!music.src)return;if(playing){music.pause();video.pause();speech.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{music.play();if(clips.length)video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}});
+$('play').addEventListener('click',()=>{if(!music.src)return;if(playing){music.pause();video.pause();speech.pause();playing=false;$('play').textContent='PLAY';$('speechStatus').textContent="SPEECH PAUSED";cancelAnimationFrame(raf)}else{music.play();if(clips.length)video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}});\nasync function playSpeechSegment(){const seg=SPEECH_SEGMENTS[$('speechSegment').value];if(!speech.src)return;try{if(speech.readyState<1)await new Promise((resolve,reject)=>{speech.addEventListener("loadedmetadata",resolve,{once:true});speech.addEventListener("error",reject,{once:true})});speech.pause();speech.currentTime=seg.start;speechEnd=seg.end;speechPending=true;await speech.play();speechPending=false;$("speechStatus").textContent="PLAYING · "+seg.label+" · "+fmt(seg.start)+"–"+fmt(seg.end)}catch(e){$("speechStatus").textContent="SPEECH SOURCE UNAVAILABLE · CHECK CONNECTION"}}\nspeech.addEventListener("timeupdate",()=>{if(speechEnd&&speech.currentTime>=speechEnd){speech.pause();speech.currentTime=speechEnd;speechEnd=0;$("speechStatus").textContent="EXCERPT COMPLETE"}});speech.addEventListener("ended",()=>{$("speechStatus").textContent="SPEECH ENDED"});speech.addEventListener("error",()=>{$("speechStatus").textContent="SPEECH LOAD ERROR · TRY AGAIN"});$("speechPlay").addEventListener("click",playSpeechSegment);$("speechStop").addEventListener("click",()=>{speech.pause();speech.currentTime=0;speechEnd=0;$("speechStatus").textContent="SPEECH STOPPED"});
 $('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='MUSIC: '+(music.muted?'OFF':'ON')});
 $('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();music.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration});
 $('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
