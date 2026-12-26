@@ -37,14 +37,14 @@
   <header class="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
   <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
   <div class="caption" id="caption"></div>
-  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">SOUNDTRACK · AWAITING REPLACEMENT</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute" disabled>SOUNDTRACK PENDING</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button></div><div class="speechControls"><select id="speechSegment" aria-label="Speech excerpt"><option value="intro">INTRO · 00:00–00:22</option><option value="context">CONTEXT · 16:50–17:17</option><option value="announcement" selected>ANNOUNCEMENT · 20:24–21:03</option><option value="closing">CLOSING · 25:14–25:26</option></select><button class="control" id="speechPlay">PLAY SPEECH</button><button class="control" id="speechStop">STOP SPEECH</button><span class="speechStatus" id="speechStatus">SPEECH READY · CC BY 4.0</span></div></footer>
+  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">PUTIN SPEECH · CUT AUDIO</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute">SPEECH: ON</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button></div><div class="speechControls"><select id="speechSegment" aria-label="Speech excerpt"><option value="intro">INTRO · 00:00–00:22</option><option value="context">CONTEXT · 16:50–17:17</option><option value="announcement" selected>ANNOUNCEMENT · 20:24–21:03</option><option value="closing">CLOSING · 25:14–25:26</option></select><button class="control" id="speechPlay">PLAY SPEECH</button><button class="control" id="speechStop">STOP SPEECH</button><span class="speechStatus" id="speechStatus">SPEECH READY · CC BY 4.0</span></div></footer>
 </main>
 <section id="setup">
  <div class="setupCard">
   <h2>THE FIRST EUROPEAN WAR</h2>
   <p class="sub">TFR cinematic archive · Russian High Command</p>
   <div class="field wide"><label>ARCHIVE FOOTAGE</label><div class="hint">Source clip is embedded in the presentation and plays silently.</div><div class="credit">Original post: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>.</div></div>
-  <div class="field wide"><label>SOUNDTRACK</label><div class="hint">Previous soundtrack removed. Waiting for the replacement MP3.</div></div>
+  <div class="field wide"><label>SPEECH AUDIO</label><div class="hint">Your newly uploaded cut MP3 is paired with the silent video. Both start together.</div></div>
   <button class="start" id="begin">START PRESENTATION</button>
   <p class="notice" id="connectionStatus" role="status" aria-live="polite">Press START to begin. If the connection is unavailable, this screen will wait and retry automatically.</p>
  </div>
@@ -52,13 +52,13 @@
 
 <script>
 const $=id=>document.getElementById(id);
-const video=$('footage');
-const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4";
+const video=$('footage'),music=$('music');
+const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4",MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6_%5Bcut_198sec%5D.mp3";
 let playing=false,raf=0,started=false,retryTimer=null;
 const status=$('connectionStatus');
 const fmt=t=>{if(!Number.isFinite(t))return'00:00';let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
-function setProgress(){const d=video.duration||0,t=video.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
-let loading=false,videoRequested=false;
+function setProgress(){const d=music.duration||0,t=music.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
+let loading=false,videoRequested=false,musicRequested=false;
 function waitForMedia(el,kind,timeoutMs=25000){
  return new Promise((resolve,reject)=>{
   if(el.readyState>=2){resolve();return}
@@ -77,20 +77,24 @@ async function startWhenAvailable(){
  if(playing||loading||!started)return;
  if(!navigator.onLine){status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';return}
  loading=true;
- status.textContent='영상 파일 연결 확인 중…';
- video.muted=true;video.volume=0;
+ status.textContent='음성 파일과 영상 파일 연결 확인 중…';
+ video.muted=true;video.volume=0;music.volume=1;
  try{
+   if(!music.src)music.src=MUSIC_SOURCE;
+   if(!musicRequested){musicRequested=true;music.load()}
+   await waitForMedia(music,'audio');
    if(!video.src)video.src=VIDEO_SOURCE;
    if(!videoRequested){videoRequested=true;video.load()}
    await waitForMedia(video,'video');
-   await video.play();
-   playing=true;status.textContent='CONNECTED · VIDEO PLAYING · SOUNDTRACK PENDING';
+   music.currentTime=0;video.currentTime=0;
+   await Promise.all([music.play(),video.play()]);
+   playing=true;status.textContent='CONNECTED · AUDIO + VIDEO SYNCHRONIZED';
    $('setup').style.display='none';$('title').style.opacity=0;
    $('play').textContent='PAUSE';video.style.opacity=1;raf=requestAnimationFrame(setProgress);
    if(retryTimer){clearInterval(retryTimer);retryTimer=null}
  }catch(e){
    status.textContent='영상 연결이 지연되고 있어요. 중복 요청 없이 잠시 후 다시 시도합니다.';
-   video.pause();
+   video.pause();music.pause();
    if(!navigator.onLine)status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';
  }finally{loading=false}
 }
@@ -102,13 +106,18 @@ $('begin').addEventListener('click',()=>{
  window.addEventListener('online',startWhenAvailable);
  if(!retryTimer)retryTimer=setInterval(()=>{if(!playing&&!loading)startWhenAvailable()},20000);
 });
-$('play').addEventListener('click',async()=>{if(playing){video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{await video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){}}});
-$('mute').textContent='SOUNDTRACK PENDING';$('mute').disabled=true;
-$('seek').addEventListener('click',e=>{if(!video.duration)return;const r=e.currentTarget.getBoundingClientRect();video.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*video.duration});
+$('play').addEventListener('click',async()=>{if(playing){video.pause();music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{const t=music.currentTime||0;video.currentTime=Math.min(t,Math.max(0,(video.duration||t)-0.05));await Promise.all([music.play(),video.play()]);playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){status.textContent='재생을 다시 시작하려면 PLAY를 한 번 더 눌러주세요.'}}});
+$('mute').disabled=false;$('mute').textContent='SPEECH: ON';
+$('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='SPEECH: '+(music.muted?'OFF':'ON')});
+$('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();const t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration;music.currentTime=t;if(Number.isFinite(video.duration))video.currentTime=Math.min(t,video.duration)});
 $('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('setup').style.display==='none'){e.preventDefault();$('play').click()}});
-video.addEventListener('loadedmetadata',()=>{$('clock').textContent='00:00 / '+fmt(video.duration)});
+music.addEventListener('loadedmetadata',()=>{$('clock').textContent='00:00 / '+fmt(music.duration)});
 video.addEventListener('error',()=>{$('trackName').textContent='VIDEO LOAD ERROR'});
+music.addEventListener('error',()=>{$('trackName').textContent='SPEECH AUDIO LOAD ERROR'});
+music.addEventListener('timeupdate',()=>{if(playing&&Number.isFinite(video.duration)&&Math.abs(video.currentTime-music.currentTime)>0.35)video.currentTime=Math.min(music.currentTime,Math.max(0,video.duration-0.05))});
+music.addEventListener('ended',()=>{video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
+
 </script>
 </body>
 </html>
