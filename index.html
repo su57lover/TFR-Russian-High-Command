@@ -58,30 +58,35 @@ let playing=false,raf=0,started=false,retryTimer=null;
 const status=$('connectionStatus');
 const fmt=t=>{if(!Number.isFinite(t))return'00:00';let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 function setProgress(){const d=music.duration||0,t=music.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
+let loading=false,videoRequested=false,musicRequested=false;
+function waitForMedia(el,kind,timeoutMs=25000){
+ return new Promise((resolve,reject)=>{
+  if(el.readyState>=2){resolve();return}
+  let done=false;
+  const cleanup=()=>{clearTimeout(timer);el.removeEventListener('canplay',ok);el.removeEventListener('error',bad)};
+  const finish=(fn,v)=>{if(done)return;done=true;cleanup();fn(v)};
+  const ok=()=>finish(resolve);
+  const bad=()=>finish(reject,new Error(kind+' load failed'));
+  const timer=setTimeout(()=>finish(reject,new Error(kind+' timed out')),timeoutMs);
+  el.addEventListener('canplay',ok,{once:true});
+  el.addEventListener('error',bad,{once:true});
+  if(el.networkState===HTMLMediaElement.NETWORK_EMPTY)el.load();
+ });
+}
 async function startWhenAvailable(){
- if(playing)return;
- status.textContent=navigator.onLine?'미디어 서버 연결 확인 중…':'인터넷 연결 대기 중… 연결이 복구되면 자동으로 재생합니다.';
- if(!navigator.onLine)return;
+ if(playing||loading||!started)return;
+ if(!navigator.onLine){status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';return}
+ loading=true;
+ status.textContent='음악 파일 연결 확인 중…';
  video.muted=true;video.volume=0;
- if(!video.src)video.src=VIDEO_SOURCE;
- if(!music.src)music.src=MUSIC_SOURCE;
  try{
-   await Promise.all([
-     new Promise((resolve,reject)=>{
-       if(video.readyState>=2){resolve();return}
-       const ok=()=>{cleanup();resolve()},bad=()=>{cleanup();reject(new Error('video load failed'))};
-       const cleanup=()=>{video.removeEventListener('canplay',ok);video.removeEventListener('error',bad)};
-       video.addEventListener('canplay',ok,{once:true});video.addEventListener('error',bad,{once:true});
-       video.load();
-     }),
-     new Promise((resolve,reject)=>{
-       if(music.readyState>=2){resolve();return}
-       const ok=()=>{cleanup();resolve()},bad=()=>{cleanup();reject(new Error('audio load failed'))};
-       const cleanup=()=>{music.removeEventListener('canplay',ok);music.removeEventListener('error',bad)};
-       music.addEventListener('canplay',ok,{once:true});music.addEventListener('error',bad,{once:true});
-       music.load();
-     })
-   ]);
+   if(!music.src)music.src=MUSIC_SOURCE;
+   if(!musicRequested){musicRequested=true;music.load()}
+   await waitForMedia(music,'music');
+   status.textContent='영상 파일 연결 확인 중…';
+   if(!video.src)video.src=VIDEO_SOURCE;
+   if(!videoRequested){videoRequested=true;video.load()}
+   await waitForMedia(video,'video');
    await music.play();
    await video.play();
    playing=true;status.textContent='CONNECTED · PRESENTATION PLAYING';
@@ -89,8 +94,10 @@ async function startWhenAvailable(){
    $('play').textContent='PAUSE';video.style.opacity=1;raf=requestAnimationFrame(setProgress);
    if(retryTimer){clearInterval(retryTimer);retryTimer=null}
  }catch(e){
-   status.textContent='미디어 파일을 불러오지 못했습니다. 주소 또는 서버 응답을 확인하며 자동 재시도 중입니다.';
- }
+   status.textContent='파일 연결이 지연되고 있어요. 데이터 요청을 중복하지 않고 잠시 후 다시 시도합니다.';
+   music.pause();video.pause();
+   if(!navigator.onLine)status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';
+ }finally{loading=false}
 }
 $('begin').addEventListener('click',()=>{
  if(started)return;
@@ -98,7 +105,7 @@ $('begin').addEventListener('click',()=>{
  status.textContent='연결을 확인하고 있습니다…';
  startWhenAvailable();
  window.addEventListener('online',startWhenAvailable);
- if(!retryTimer)retryTimer=setInterval(()=>{if(!playing)startWhenAvailable()},5000);
+ if(!retryTimer)retryTimer=setInterval(()=>{if(!playing&&!loading)startWhenAvailable()},20000);
 });
 $('play').addEventListener('click',async()=>{if(!music.src)return;if(playing){music.pause();video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{await music.play();await video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){}}});
 $('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='MUSIC: '+(music.muted?'OFF':'ON')});
