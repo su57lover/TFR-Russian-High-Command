@@ -2,28 +2,79 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d10">
-<title>TFR — Operations Map</title>
+<title>THE FIRST EUROPEAN WAR — TFR Archive</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d10}
-body{width:100vw;height:100vh;height:100dvh}
-.full-map{position:absolute;display:block;left:0;top:0;width:100vw;height:100vh;height:100dvh;object-fit:fill;border:0;margin:0;padding:0;user-select:none;-webkit-user-drag:none}
-@media (orientation:portrait){
- .full-map{
-  width:100vh;
-  height:100vw;
-  height:100dvw;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%) rotate(90deg);
-  transform-origin:center center;
- }
-}
+:root{color-scheme:dark;--bg:#080d10;--panel:rgba(7,12,15,.78);--line:rgba(210,225,226,.22);--red:#b52c32;--white:#e9eeee;--muted:#9ba9aa}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans KR",sans-serif}body{overflow:hidden}
+#screen{position:fixed;inset:0;background:#050809;display:grid;place-items:center}
+#footage{position:absolute;width:100%;height:100%;object-fit:contain;background:#050809;opacity:0;transition:opacity .8s}
+#screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 45%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 35%,rgba(0,0,0,.3))}
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.55) 100%);pointer-events:none;z-index:1}
+.top{position:absolute;z-index:3;top:0;left:0;right:0;padding:24px 4vw;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.brand{font-size:11px;letter-spacing:.24em;color:#d5dddd}.brand b{display:block;font-size:clamp(18px,2.3vw,30px);letter-spacing:.12em;color:#fff;margin-top:7px}
+.live{font-size:10px;letter-spacing:.2em;border:1px solid var(--line);padding:9px 12px;background:var(--panel)}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red)}
+.centerTitle{position:absolute;z-index:3;left:7vw;top:34%;max-width:850px;text-shadow:0 3px 22px #000;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.35em;color:#d2b7b7;margin-bottom:18px}.centerTitle h1{font-size:clamp(38px,7vw,100px);line-height:.94;letter-spacing:.035em;margin:0;font-weight:800}.centerTitle p{font-size:clamp(12px,1.5vw,17px);letter-spacing:.18em;color:#c2cccc;margin-top:22px}
+.caption{position:absolute;z-index:3;bottom:17%;left:7vw;right:7vw;text-align:center;font-size:clamp(16px,2.2vw,27px);font-weight:600;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s}
+.bottom{position:absolute;z-index:4;bottom:0;left:0;right:0;padding:18px 4vw 24px;background:linear-gradient(transparent,rgba(0,0,0,.88));}
+.meta{display:flex;justify-content:space-between;gap:14px;color:#aebaba;font-size:10px;letter-spacing:.18em;margin-bottom:12px}.track{height:3px;background:rgba(255,255,255,.22);cursor:pointer}.progress{height:100%;width:0;background:#d8dddd}
+.controls{display:flex;align-items:center;gap:14px;margin-top:13px}.control{border:1px solid var(--line);background:rgba(10,15,18,.72);color:#fff;padding:9px 13px;font-size:11px;letter-spacing:.12em;cursor:pointer}.control:hover{background:#263137}.time{font-variant-numeric:tabular-nums;color:#c3cccc;font-size:11px}.spacer{flex:1}
+#setup{position:fixed;z-index:10;inset:0;background:rgba(3,7,9,.94);display:grid;place-items:center;padding:20px;overflow:auto}
+.setupCard{width:min(720px,100%);border:1px solid var(--line);background:#0b1216;padding:clamp(20px,4vw,38px);box-shadow:0 20px 90px #000}
+.setupCard h2{font-size:clamp(22px,4vw,36px);letter-spacing:.08em;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 25px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{border:1px solid var(--line);padding:14px;background:#10191e;min-width:0}.field.wide{grid-column:1/-1}.field label{display:block;font-size:10px;letter-spacing:.18em;color:#c1cccc;margin-bottom:10px}.field input{width:100%;font-size:12px;color:#dfe6e6}.hint{font-size:11px;color:#829194;line-height:1.5;margin-top:8px}
+.start{margin-top:20px;width:100%;padding:15px;background:#8f2029;border:0;color:white;font-weight:700;letter-spacing:.2em;cursor:pointer}.start:hover{background:#b52c32}
+.notice{font-size:11px;color:#9ba9aa;line-height:1.55;margin-top:16px}
+@media(max-width:600px){.top{padding:18px 18px}.centerTitle{left:7vw;top:37%}.bottom{padding:14px 18px 20px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.live{font-size:9px}.caption{bottom:20%}}
 </style>
 </head>
 <body>
-<img class="full-map" src="./map.jpg" alt="전황 지도">
+<main id="screen">
+  <video id="footage" playsinline muted></video><div id="shade"></div>
+  <header class="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
+  <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
+  <div class="caption" id="caption"></div>
+  <footer class="bottom"><div class="meta"><span id="chapter">01 / OPENING</span><span id="trackName">NO MEDIA LOADED</span></div><div class="track" id="seek"><div class="progress" id="progress"></div></div><div class="controls"><button class="control" id="play">PLAY</button><button class="control" id="mute">MUSIC: ON</button><span class="time" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="control" id="fullscreen">FULLSCREEN</button><button class="control" id="settings">MEDIA</button></div></footer>
+</main>
+<section id="setup">
+ <div class="setupCard">
+  <h2>THE FIRST EUROPEAN WAR</h2>
+  <p class="sub">A TFR cinematic archive. Load the soundtrack, battle footage and announcement audio from your device to assemble the presentation.</p>
+  <div class="fields">
+   <div class="field wide"><label>01 — MAIN SOUNDTRACK · MP3 / WAV</label><input id="musicFile" type="file" accept="audio/*"><div class="hint">Select the supplied “To Serve Russia – SCP-5000” audio file.</div></div>
+   <div class="field wide"><label>02 — BATTLE FOOTAGE · MULTIPLE VIDEO FILES</label><input id="videoFiles" type="file" accept="video/*" multiple><div class="hint">Choose clips in the order you want them to appear. They will play sequentially.</div></div>
+   <div class="field wide"><label>03 — OFFICIAL ANNOUNCEMENT / SPEECH AUDIO · OPTIONAL</label><input id="speechFile" type="file" accept="audio/*"><div class="hint">Optional separate speech track. It can be started and paused independently during playback.</div></div>
+  </div>
+  <button class="start" id="begin">START PRESENTATION</button>
+  <p class="notice">This first build loads media locally in your browser; selected files are not uploaded. For a public GitHub Pages release, the soundtrack, footage and speech recordings must be added to the repository with appropriate usage rights.</p>
+ </div>
+</section>
+<audio id="music" loop></audio><audio id="speech"></audio>
+<script>
+const $=id=>document.getElementById(id);
+const video=$('footage'),music=$('music'),speech=$('speech');
+let clips=[],clipIndex=0,playing=false,musicUrl='',speechUrl='',clipUrls=[],raf=0;
+const fmt=t=>{if(!Number.isFinite(t))return'00:00';let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+function setProgress(){const d=music.duration||0,t=music.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
+function playClip(i){if(!clips.length){video.style.opacity=0;return}clipIndex=(i+clips.length)%clips.length;video.src=clipUrls[clipIndex];video.load();video.play().then(()=>video.style.opacity=1).catch(()=>{});$('chapter').textContent=String(clipIndex+1).padStart(2,'0')+' / '+String(clips.length).padStart(2,'0')}
+video.addEventListener('ended',()=>{if(playing)playClip(clipIndex+1)});
+$('begin').addEventListener('click',()=>{
+ const mf=$('musicFile').files[0];if(!mf){alert('먼저 배경 음악 파일을 선택해 주세요.');return}
+ musicUrl=URL.createObjectURL(mf);music.src=musicUrl;$('trackName').textContent=mf.name;
+ clips=Array.from($('videoFiles').files);clipUrls=clips.map(f=>URL.createObjectURL(f));
+ const sf=$('speechFile').files[0];if(sf){speechUrl=URL.createObjectURL(sf);speech.src=speechUrl}
+ $('setup').style.display='none';$('title').style.opacity=1;
+ music.play().then(()=>{playing=true;$('play').textContent='PAUSE';$('title').style.opacity=0;if(clips.length)playClip(0);raf=requestAnimationFrame(setProgress)}).catch(()=>{});
+});
+$('play').addEventListener('click',()=>{if(!music.src)return;if(playing){music.pause();video.pause();speech.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{music.play();if(clips.length)video.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}});
+$('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='MUSIC: '+(music.muted?'OFF':'ON')});
+$('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();music.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration});
+$('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
+$('settings').addEventListener('click',()=>{$('setup').style.display='grid'});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('setup').style.display==='none'){e.preventDefault();$('play').click()}});
+music.addEventListener('loadedmetadata',()=>{$('clock').textContent='00:00 / '+fmt(music.duration)});
+</script>
 </body>
 </html>
