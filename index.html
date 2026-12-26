@@ -117,7 +117,9 @@ video.addEventListener('error',()=>{$('trackName').textContent='VIDEO LOAD ERROR
 music.addEventListener('error',()=>{$('trackName').textContent='SPEECH AUDIO LOAD ERROR'});
 music.addEventListener('timeupdate',()=>{if(playing&&Number.isFinite(video.duration)&&Math.abs(video.currentTime-music.currentTime)>0.35)video.currentTime=Math.min(music.currentTime,Math.max(0,video.duration-0.05))});
 music.addEventListener('ended',()=>{video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
+video.addEventListener('ended',()=>{music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
 
 </script>
+<audio id="music" preload="auto"></audio>
 </body>
 </html>
