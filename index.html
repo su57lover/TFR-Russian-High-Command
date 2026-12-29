@@ -17,7 +17,11 @@
 .live{font-size:10px;letter-spacing:.2em;border:1px solid var(--line);padding:9px 12px;background:var(--panel)}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red)}
 .centerTitle{display:none}
 .kicker{font-size:11px;letter-spacing:.35em;color:#d2b7b7;margin-bottom:18px}.centerTitle h1{font-size:clamp(38px,7vw,100px);line-height:.94;letter-spacing:.035em;margin:0;font-weight:800}.centerTitle p{font-size:clamp(12px,1.5vw,17px);letter-spacing:.18em;color:#c2cccc;margin-top:22px}
-.caption{position:absolute;z-index:3;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(1000px,86vw);max-height:70vh;overflow:auto;text-align:center;padding:24px 28px;background:transparent;border:0;backdrop-filter:none;text-shadow:none;opacity:0;transition:opacity .3s}
+.caption{position:absolute;z-index:3;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(1000px,86vw);max-height:70vh;overflow:hidden;text-align:center;padding:24px 28px;background:transparent;border:0;backdrop-filter:none;text-shadow:none;opacity:0;transition:opacity .45s}
+.caption .line{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.caption .line.active{opacity:1;transform:translateY(0)}
+.caption .ko{font-size:clamp(20px,3vw,38px);line-height:1.55;color:#f1f3f3;margin-top:0;font-weight:500}
+.caption .ru{font-size:clamp(11px,1.2vw,15px);line-height:1.55;color:#879092;font-weight:400;margin-top:12px}
 .caption .ru{font-size:clamp(12px,1.25vw,16px);line-height:1.65;color:#879092;font-weight:400;margin-top:20px}
 .caption .ko{font-size:clamp(19px,2.7vw,34px);line-height:1.65;color:#f1f3f3;margin-top:0;font-weight:500}
 .caption .tag{font-size:10px;letter-spacing:.22em;color:#a6b0b0;margin-bottom:22px}
@@ -88,7 +92,26 @@ async function startWhenAvailable(){
    await waitForMedia(music,'audio',30000);
    music.currentTime=0;
    await music.play();
-   $('caption').innerHTML="<div class=\"tag\">OFFICIAL ADDRESS · 24 FEBRUARY 2022</div>\n<div class=\"ko\" lang=\"ko\">이에 따라 특별군사작전을 실시하기로 결정했습니다. 그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다. 다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.</div>\n<div class=\"ru\" lang=\"ru\">«В связи с этим мною принято решение о проведении специальной военной операции. Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима. При этом в наши планы не входит оккупация украинских территорий».</div>";
+   const lines=[
+    ['이에 따라 특별군사작전을 실시하기로 결정했습니다.','В связи с этим мною принято решение о проведении специальной военной операции.'],
+    ['그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다.','Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима.'],
+    ['다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.','При этом в наши планы не входит оккупация украинских территорий.']
+   ];
+   $('caption').innerHTML='<div class="tag">OFFICIAL ADDRESS · 24 FEBRUARY 2022</div><div id="speechLine"></div>';
+   let shown=-1;
+   function showSpeechLine(index){
+    if(index===shown)return;shown=index;
+    const host=$('speechLine');
+    if(index>=lines.length){host.innerHTML='';return}
+    host.innerHTML='<div class="line"><div class="ko" lang="ko">'+lines[index][0]+'</div><div class="ru" lang="ru">'+lines[index][1]+'</div></div>';
+    requestAnimationFrame(()=>host.firstElementChild.classList.add('active'));
+   }
+   function syncSpeechLine(){
+    const t=music.currentTime||0;
+    showSpeechLine(t<9?0:t<19?1:t<29?2:-1);
+   }
+   music.addEventListener('timeupdate',syncSpeechLine);
+   syncSpeechLine();
    $('caption').style.opacity=1;
    playing=true;status.textContent='CONNECTED · SPEECH + RUSSIAN ORIGINAL';
    $('setup').style.display='none';
@@ -108,7 +131,7 @@ $('begin').addEventListener('click',()=>{
  window.addEventListener('online',startWhenAvailable);
  if(!retryTimer)retryTimer=setInterval(()=>{if(!playing&&!loading)startWhenAvailable()},20000);
 });
-$('play').addEventListener('click',async()=>{if(playing){video.pause();music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{await music.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){status.textContent='재생을 다시 시작하려면 PLAY를 한 번 더 눌러주세요.'}}});
+$('play').addEventListener('click',async()=>{if(playing){music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{await music.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){status.textContent='재생을 다시 시작하려면 PLAY를 한 번 더 눌러주세요.'}}});
 $('mute').disabled=false;$('mute').textContent='SPEECH: ON';
 $('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='SPEECH: '+(music.muted?'OFF':'ON')});
 $('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();const t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration;music.currentTime=t});
