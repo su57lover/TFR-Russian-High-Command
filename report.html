@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d12">
+<title>WAR REPORT — TFR First European War</title>
+<style>
+:root{color-scheme:dark;--bg:#080d12;--panel:#101922;--panel2:#151f29;--line:#2a3945;--text:#edf2f4;--muted:#9cabb5;--red:#c52c38;--blue:#426d9a;--gold:#c7a76a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans KR",sans-serif}
+a{color:inherit}.shell{max-width:1440px;margin:auto;padding:0 26px}
+.masthead{border-bottom:1px solid var(--line);background:#0b1219}
+.mastrow{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:.14em;font-size:clamp(19px,3vw,28px)}.brand small{display:block;font-size:9px;letter-spacing:.3em;color:var(--muted);margin-top:6px}
+.meta{font-size:10px;letter-spacing:.16em;color:#bdc8cf;text-align:right}.live{color:#ff7b83;font-weight:800}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin:0 8px 1px 0;box-shadow:0 0 12px var(--red)}
+.nav{display:flex;gap:22px;overflow:auto;border-top:1px solid #1b2832;padding:12px 0;font-size:11px;letter-spacing:.12em;color:#bac6ce;white-space:nowrap}
+.nav a{text-decoration:none}.nav a:hover{color:white}
+.breaking{background:var(--red);padding:10px 0;font-size:12px;font-weight:800;letter-spacing:.08em}
+.breaking .shell{display:flex;gap:16px;align-items:center}.breaking b{background:#fff;color:#9d1c28;padding:4px 7px;font-size:10px}
+.hero{padding:30px 0 22px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:18px}
+.lead{position:relative;min-height:390px;background:linear-gradient(115deg,rgba(4,10,16,.95),rgba(4,10,16,.28)),url('map.jpg') center/cover;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,4vw,44px);overflow:hidden}
+.lead:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%);pointer-events:none}
+.lead>*{position:relative;z-index:1}.eyebrow{font-size:10px;color:#e5b8bb;letter-spacing:.25em;font-weight:700}.lead h1{font-size:clamp(38px,6vw,76px);line-height:.96;margin:15px 0 12px;letter-spacing:-.035em}.lead p{max-width:660px;color:#d1d9de;line-height:1.65;margin:0;font-size:14px}
+.lead-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid #52616c;background:#111c25;color:white;padding:11px 15px;cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.1em}.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.18)}
+.side{display:flex;flex-direction:column;gap:12px}.sidecard{background:var(--panel);border:1px solid var(--line);padding:18px}.sidecard h3{margin:0 0 12px;font-size:12px;letter-spacing:.16em;color:#c9d3da}.status{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #24313b;padding:10px 0;font-size:12px}.status strong{color:#f1f4f5}.status span{color:var(--muted);text-align:right}
+.section{padding:18px 0 30px}.sectionhead{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;gap:15px}.sectionhead h2{font-size:18px;letter-spacing:.08em;margin:0}.sectionhead span{font-size:10px;color:var(--muted);letter-spacing:.14em}
+.broadcast{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:16px}
+.player{background:#020609;border:1px solid var(--line);min-height:330px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.playerbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#233b4d 0,#101d29 40%,#05090d 78%);opacity:.9}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 4px);pointer-events:none}
+.playercontent{position:relative;text-align:center;padding:25px;max-width:600px}.playercontent .tag{font-size:10px;letter-spacing:.25em;color:#e3a8ac}.playercontent h3{font-size:clamp(24px,4vw,42px);margin:13px 0}.playercontent p{font-size:13px;line-height:1.7;color:#c1cdd4}.playcircle{border:1px solid #73838f;border-radius:50%;width:54px;height:54px;margin:20px auto 0;display:grid;place-items:center;background:#ffffff0b;cursor:pointer;color:#fff;font-size:20px}
+.playerbar{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000);padding:14px 16px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:#d1d8dd}
+.scriptbox{background:var(--panel);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column}.scriptbox h3{margin:0 0 7px;font-size:14px}.scriptbox .sub{font-size:10px;color:var(--muted);letter-spacing:.13em;margin-bottom:14px}.script{font-size:14px;line-height:1.9;color:#d9e1e5;flex:1}.script strong{color:white}.scriptcontrols{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:19px}.panel h3{margin:0 0 14px;font-size:13px;letter-spacing:.12em}
+.objectives{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidegroup{border:1px solid var(--line);padding:13px;background:#0c141c}.sidegroup .flag{font-size:10px;letter-spacing:.14em;font-weight:800;margin-bottom:8px}.flag.ru{color:#e1a4a8}.flag.nato{color:#8eb9e2}.cities{font-size:12px;line-height:1.9;color:#d1dbe1}
+.note{color:var(--muted);font-size:11px;line-height:1.6;margin-top:12px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.event{border-left:2px solid var(--red);background:var(--panel);padding:14px;min-height:126px}.event time{font-size:10px;color:#e0a2a7;letter-spacing:.12em}.event h4{font-size:13px;margin:9px 0 6px}.event p{font-size:11px;color:#adbac3;line-height:1.6;margin:0}
+.ticker{position:sticky;bottom:0;background:#111b24;border-top:1px solid #33424d;z-index:5;display:flex;overflow:hidden;white-space:nowrap}.ticker b{background:var(--red);padding:13px 16px;font-size:10px;letter-spacing:.15em}.ticker span{padding:13px 18px;font-size:11px;color:#d2dbe0;animation:scroll 28s linear infinite}
+footer{padding:24px 0 40px;color:#85949e;font-size:10px;line-height:1.7}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+@media(max-width:850px){.hero,.broadcast{grid-template-columns:1fr}.lead{min-height:330px}.side{display:grid;grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shell{padding:0 14px}.mastrow{min-height:66px}.meta{font-size:9px}.nav{gap:16px}.hero{padding-top:16px}.lead{min-height:310px;padding:22px}.lead p{font-size:12px}.side{grid-template-columns:1fr}.broadcast{gap:10px}.player{min-height:270px}.grid2{grid-template-columns:1fr}.objectives{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.sectionhead h2{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="masthead">
+ <div class="shell mastrow">
+  <div class="brand">WORLD REPORT <small>TFR · THE FIRST EUROPEAN WAR</small></div>
+  <div class="meta"><span class="live">SPECIAL COVERAGE</span><br>EUROPEAN THEATER · ARCHIVE DESK</div>
+ </div>
+ <nav class="shell nav"><a href="index.html">RUSSIAN HIGH COMMAND</a><a href="#broadcast">LIVE REPORT</a><a href="#situation">SITUATION</a><a href="#timeline">BACKGROUND</a></nav>
+</header>
+<div class="breaking"><div class="shell"><b>BREAKING</b><span>러시아의 우크라이나 침공, 유럽 전역으로 확산된 전면전 — TFR 가상 시나리오 보도</span></div></div>
+<main class="shell">
+ <section class="hero">
+  <div class="lead">
+   <div class="eyebrow">WORLD REPORT · SPECIAL DOCUMENTARY</div>
+   <h1>THE FIRST<br>EUROPEAN WAR</h1>
+   <p>미국이 내전으로 국제무대에서 이탈한 가운데, 러시아와 유럽 NATO 회원국이 정면으로 충돌한다. 우크라이나에서 시작된 전쟁은 유럽의 안보 질서를 뒤흔드는 전면전으로 번졌다.</p>
+   <div class="lead-actions"><a class="btn primary" href="#broadcast" style="text-decoration:none">방송 시청하기</a><a class="btn" href="#situation" style="text-decoration:none">전황 브리핑</a></div>
+  </div>
+  <aside class="side">
+   <div class="sidecard"><h3>전쟁 개요</h3><div class="status"><strong>전쟁</strong><span>제1차 유럽 전쟁</span></div><div class="status"><strong>주요 당사자</strong><span>러시아 · 유럽 NATO</span></div><div class="status"><strong>미국</strong><span>제2차 내전으로 불참</span></div></div>
+   <div class="sidecard"><h3>보도 원칙</h3><div class="status"><strong>확인된 설정</strong><span>위키 기반</span></div><div class="status"><strong>전황 수치</strong><span>임의 생성 안 함</span></div><div class="status"><strong>전쟁 결과</strong><span>미리 단정하지 않음</span></div></div>
+  </aside>
+ </section>
+ <section class="section" id="broadcast">
+  <div class="sectionhead"><h2>01 / ANCHOR & FIELD REPORT</h2><span>방송 브리핑 · 1차 보도</span></div>
+  <div class="broadcast">
+   <div class="player" id="visual">
+    <div class="playerbg"></div><div class="scan"></div>
+    <div class="playercontent"><div class="tag">WORLD REPORT · NEWSROOM</div><h3 id="visualTitle">유럽 안보 질서의 붕괴</h3><p id="visualText">앵커 브리핑을 시작하려면 아래 재생 버튼을 누르세요. 각 장면에 맞춰 화면과 자막이 전환됩니다.</p><button class="playcircle" id="scenePlay" aria-label="장면 재생">▶</button></div>
+    <div class="playerbar"><span id="sceneLabel">STANDBY</span><span>WORLD REPORT</span></div>
+   </div>
+   <div class="scriptbox">
+    <h3>앵커 브리핑</h3><div class="sub">ANCHOR SCRIPT · KOREAN</div>
+    <div class="script" id="anchorText">러시아의 우크라이나 침공이 유럽 전체의 안보 위기로 번졌습니다. 미국이 내전으로 인해 직접 개입하지 못하는 상황에서 유럽의 NATO 회원국들은 러시아와 맞서게 됐습니다. 이번 전쟁은 동유럽의 국경뿐 아니라 유럽의 정치·안보 질서 전반에 중대한 영향을 미칠 것으로 보입니다.</div>
+    <div class="scriptcontrols"><button class="btn primary" id="readBtn">앵커 음성 재생</button><button class="btn" id="nextBtn">다음 장면</button><button class="btn" id="stopBtn">음성 정지</button></div>
+    <p class="note">음성은 기기 내 한국어 음성 기능을 사용합니다. 지원되는 음성에 따라 발음과 억양이 달라질 수 있습니다.</p>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="situation">
+  <div class="sectionhead"><h2>02 / STRATEGIC SITUATION</h2><span>게임 내 승리 조건 요약</span></div>
+  <div class="grid2">
+   <div class="panel"><h3>주요 목표 도시</h3>
+    <div class="objectives">
+     <div class="sidegroup"><div class="flag ru">RUSSIAN SIDE</div><div class="cities">바르샤바 · 부다페스트 · 키이우 · 빌뉴스<br>부쿠레슈티 · 오데사 · 리가 · 크라쿠프</div></div>
+     <div class="sidegroup"><div class="flag nato">NATO SIDE</div><div class="cities">세바스토폴 · 민스크 · 상트페테르부르크<br>로스토프나도누 · 칼리닌그라드 · 벨고로드<br>볼고그라드 · 노브고로드 · 도네츠크 · 루간스크</div></div>
+    </div>
+    <p class="note">프랑스에는 케르치·노보로시스크·소치가 추가 목표로 제시됩니다. 이 목록은 게임 이벤트의 승리 판정 조건을 요약한 것이며, 실제 전선 위치를 나타내지 않습니다.</p>
+   </div>
+   <div class="panel"><h3>승리 판정 기준</h3>
+    <div class="status"><strong>도시 점령 조건</strong><span>각 진영의 목표 도시 점령</span></div>
+    <div class="status"><strong>폴란드 항복</strong><span>러시아 승리 조건</span></div>
+    <div class="status"><strong>러시아 항복도 25% 초과</strong><span>NATO 승리 조건</span></div>
+    <p class="note">전쟁 결과는 위 조건에 따라 달라집니다. 이 페이지는 승패를 임의로 결정하거나 실제 전황을 주장하지 않습니다.</p>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="timeline">
+  <div class="sectionhead"><h2>03 / BACKGROUND</h2><span>전쟁 발발 배경</span></div>
+  <div class="timeline">
+   <article class="event"><time>BACKGROUND 01</time><h4>미국의 내전</h4><p>미국이 제2차 내전으로 분열되면서 유럽 안보에 대한 미국의 역할이 약화됩니다.</p></article>
+   <article class="event"><time>BACKGROUND 02</time><h4>우크라이나 침공</h4><p>러시아의 우크라이나 침공이 전쟁의 직접적인 출발점으로 설정됩니다.</p></article>
+   <article class="event"><time>ESCALATION 03</time><h4>NATO의 참전</h4><p>충돌은 유럽 NATO 회원국과 러시아의 전면전으로 확대됩니다.</p></article>
+   <article class="event"><time>WAR 04</time><h4>유럽 전역의 위기</h4><p>전쟁의 결과에 따라 유럽의 동맹 구조와 각국의 국내 정치가 크게 달라집니다.</p></article>
+  </div>
+ </section>
+ <footer>WORLD REPORT · TFR FAN-MADE ARCHIVE PRESENTATION<br>게임 《The Fire Rises》의 가상 시나리오를 설명하는 팬 제작 페이지입니다. 실제 뉴스·실시간 전황 보도가 아닙니다. 정보는 TFR 위키의 이벤트 설명을 바탕으로 요약했습니다.</footer>
+</main>
+<div class="ticker"><b>NEWS FLASH</b><span>미국의 내전으로 유럽 안보 구도가 변화했습니다　◆　러시아와 유럽 NATO 회원국의 전면전　◆　전쟁 결과에 따라 유럽의 정치 지형이 달라집니다　◆　본 페이지는 게임 설정을 다루는 팬 제작 아카이브입니다　◆　</span></div>
+<script>
+const scenes=[
+ {label:"01 · ANCHOR OPEN",title:"유럽 안보 질서의 붕괴",text:"러시아의 우크라이나 침공이 유럽 전체의 안보 위기로 번졌습니다. 미국이 내전으로 인해 직접 개입하지 못하는 상황에서 유럽의 NATO 회원국들은 러시아와 맞서게 됐습니다.",visual:"앵커 오프닝 · 유럽 전역으로 번진 전쟁의 배경을 설명합니다."},
+ {label:"02 · BACKGROUND",title:"미국의 부재, 유럽의 대응",text:"미국은 제2차 내전으로 분열되어 NATO의 유럽 전선에 직접 참여하지 않습니다. 유럽 국가들은 자체적인 안보 역량으로 전쟁에 대응해야 하는 상황에 놓였습니다.",visual:"배경 분석 · 미국 내전으로 달라진 NATO의 구도를 살펴봅니다."},
+ {label:"03 · FIELD REPORT",title:"우크라이나에서 시작된 확전",text:"이번 시나리오에서 전쟁의 출발점은 러시아의 우크라이나 침공입니다. 충돌은 우크라이나를 넘어 러시아와 유럽 NATO 회원국의 전면전으로 확대됩니다.",visual:"현장 리포트 · 우크라이나에서 유럽 전쟁으로 이어진 확전 과정."},
+ {label:"04 · MAP BRIEFING",title:"전쟁의 승패를 가를 조건",text:"게임 내 이벤트는 양측의 목표 도시 점령 여부와 별도의 항복 조건으로 전쟁 결과를 판정합니다. 전쟁의 결말은 진행 상황에 따라 달라집니다.",visual:"지도 브리핑 · 게임 이벤트에 명시된 승리 조건을 요약합니다."},
+ {label:"05 · OUTLOOK",title:"전후 유럽의 향방",text:"전쟁 결과는 동유럽의 안보 구조와 NATO의 미래, 각국의 국내 정치에 큰 영향을 미칩니다. 어느 쪽이 승리하는지에 따라 이후의 역사는 달라집니다.",visual:"분석 · 전쟁 이후 유럽의 정치·안보 질서가 맞이할 변화."}
+];
+let current=0,voice=null;
+const $=id=>document.getElementById(id);
+function renderScene(){const s=scenes[current];$('sceneLabel').textContent=s.label;$('visualTitle').textContent=s.title;$('visualText').textContent=s.visual;$('anchorText').textContent=s.text}
+function next(){current=(current+1)%scenes.length;renderScene();if(voice&&speechSynthesis)speechSynthesis.cancel()}
+function speak(){if(!('speechSynthesis'in window)){alert('이 브라우저에서는 음성 재생을 지원하지 않습니다.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(scenes[current].text);u.lang='ko-KR';u.rate=.94;u.pitch=1;voice=u;speechSynthesis.speak(u)}
+$('scenePlay').addEventListener('click',()=>{speak()});
+$('readBtn').addEventListener('click',speak);
+$('nextBtn').addEventListener('click',next);
+$('stopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel()});
+renderScene();
+</script>
+</body>
+</html>
