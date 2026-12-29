@@ -3,63 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>TFR · Speech Archive</title>
+<meta name="theme-color" content="#080d10">
+<title>THE FIRST EUROPEAN WAR — TFR Archive</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#f1f3f3;font-family:Arial,"Noto Sans KR",sans-serif}
-body{overflow:hidden}
-#screen{position:fixed;inset:0;background:#000;display:grid;place-items:center}
-.caption{width:min(1000px,88vw);padding:24px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:45vh}
-.line{opacity:0;transition:opacity 1.4s ease}
-.line.show{opacity:1}
-.ko{font-size:clamp(20px,3vw,38px);line-height:1.65;font-weight:500}
-.ru{font-size:clamp(11px,1.25vw,16px);line-height:1.65;color:#858d90;margin-top:18px}
-.controls{position:fixed;bottom:26px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px}
-button{border:1px solid rgba(220,230,230,.28);background:rgba(20,24,26,.65);color:#eee;padding:10px 17px;font-size:11px;letter-spacing:.14em;cursor:pointer}
-button:hover{background:#252b2e}
-@media(max-width:600px){.caption{width:94vw;padding:14px}.controls{bottom:18px}.ko{font-size:clamp(19px,5vw,28px)}}
+:root{color-scheme:dark;--bg:#080d10;--line:rgba(210,225,226,.22);--red:#b52c32;--white:#e9eeee;--muted:#9ba9aa}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans KR",sans-serif}body{overflow:hidden}
+#screen{position:fixed;inset:0;background:#050809;display:grid;place-items:center}
+#footage{position:absolute;width:100%;height:100%;object-fit:contain;background:#050809;opacity:0;transition:opacity .8s;z-index:0}
+#screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 45%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 35%,rgba(0,0,0,.3));z-index:1}
+.top{position:absolute;z-index:3;top:0;left:0;right:0;padding:24px 4vw;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;transition:opacity .5s}
+.brand{font-size:11px;letter-spacing:.24em;color:#d5dddd}.brand b{display:block;font-size:clamp(18px,2.3vw,30px);letter-spacing:.12em;color:#fff;margin-top:7px}
+.live{font-size:10px;letter-spacing:.2em;border:1px solid var(--line);padding:9px 12px;background:rgba(7,12,15,.78)}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red)}
+.centerTitle{position:absolute;z-index:3;left:7vw;top:34%;max-width:850px;text-shadow:0 3px 22px #000;pointer-events:none;transition:opacity .7s}
+.kicker{font-size:11px;letter-spacing:.35em;color:#d2b7b7;margin-bottom:18px}.centerTitle h1{font-size:clamp(38px,7vw,100px);line-height:.94;letter-spacing:.035em;margin:0;font-weight:800}.centerTitle p{font-size:clamp(12px,1.5vw,17px);letter-spacing:.18em;color:#c2cccc;margin-top:22px}
+#captionStage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#000;opacity:0;visibility:hidden;transition:opacity .7s}
+#caption{width:min(1000px,88vw);padding:24px;text-align:center;opacity:0;transition:opacity 1.4s ease}
+#caption.show{opacity:1}.ko{font-size:clamp(20px,3vw,38px);line-height:1.65;font-weight:500}.ru{font-size:clamp(11px,1.25vw,16px);line-height:1.65;color:#858d90;margin-top:18px}
+.bottom{position:absolute;z-index:5;bottom:0;left:0;right:0;padding:18px 4vw 24px;background:linear-gradient(transparent,rgba(0,0,0,.88));transition:opacity .5s}
+.controls{display:flex;align-items:center;gap:14px}.control{border:1px solid var(--line);background:rgba(10,15,18,.72);color:#fff;padding:10px 15px;font-size:11px;letter-spacing:.12em;cursor:pointer}.control:hover{background:#263137}.spacer{flex:1}
+#setup{position:fixed;z-index:10;inset:0;background:rgba(3,7,9,.94);display:grid;place-items:center;padding:20px;overflow:auto}
+.setupCard{width:min(720px,100%);border:1px solid var(--line);background:#0b1216;padding:clamp(20px,4vw,38px);box-shadow:0 20px 90px #000}
+.setupCard h2{font-size:clamp(22px,4vw,36px);letter-spacing:.08em;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 25px}
+.field{border:1px solid var(--line);padding:14px;background:#10191e}.field label{display:block;font-size:10px;letter-spacing:.18em;color:#c1cccc;margin-bottom:10px}.hint{font-size:12px;color:#9ba9aa;line-height:1.6}.credit{font-size:10px;color:#839091;line-height:1.5;margin-top:8px}.credit a{color:#c7d2d2}
+.start{margin-top:20px;width:100%;padding:15px;background:#8f2029;border:0;color:white;font-weight:700;letter-spacing:.2em;cursor:pointer}.start:hover{background:#b52c32}
+.notice{font-size:11px;color:#9ba9aa;line-height:1.55;margin-top:16px}
+@media(max-width:600px){.top{padding:18px}.centerTitle{left:7vw;top:37%}.bottom{padding:14px 18px 20px}.live{font-size:9px}#caption{width:94vw;padding:14px}.ko{font-size:clamp(19px,5vw,28px)}}
 </style>
 </head>
 <body>
 <main id="screen">
- <section class="caption" aria-live="polite"><div id="line" class="line"></div></section>
- <nav class="controls"><button id="play" type="button">PLAY</button><button id="fullscreen" type="button">FULLSCREEN</button></nav>
+ <video id="footage" playsinline muted preload="none"></video>
+ <header class="top" id="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
+ <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
+ <section id="captionStage"><div id="caption" aria-live="polite"></div></section>
+ <footer class="bottom" id="bottom"><div class="controls"><button class="control" id="play" type="button">PLAY</button><span class="spacer"></span><button class="control" id="fullscreen" type="button">FULLSCREEN</button></div></footer>
 </main>
+<section id="setup">
+ <div class="setupCard">
+  <h2>THE FIRST EUROPEAN WAR</h2>
+  <p class="sub">TFR cinematic archive · Russian High Command</p>
+  <div class="field"><label>ARCHIVE PRESENTATION</label><div class="hint">배경음악과 연설 자막이 먼저 재생되며, 자막이 끝나면 전투 영상이 이어집니다.</div><div class="credit">Original footage source: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>.</div></div>
+  <button class="start" id="begin">START PRESENTATION</button>
+  <p class="notice" id="connectionStatus" role="status" aria-live="polite">시작 버튼을 누르면 배경음악과 자막이 시작됩니다.</p>
+ </div>
+</section>
+<audio id="music" preload="none"></audio>
 <script>
+const $=id=>document.getElementById(id);
+const video=$('footage'),music=$('music');
+const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4";
+const MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6_%5Bcut_198sec%5D.mp3";
 const lines=[
- ['이에 따라 특별군사작전을 실시하기로 결정했습니다.','В связи с этим мною принято решение о проведении специальной военной операции.'],
- ['그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다.','Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима.'],
- ['다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.','При этом в наши планы не входит оккупация украинских территорий.']
+ ["이에 따라 특별군사작전을 실시하기로 결정했습니다.","В связи с этим мною принято решение о проведении специальной военной операции."],
+ ["그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다.","Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима."],
+ ["다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.","При этом в наши планы не входит оккупация украинских территорий."]
 ];
-const line=document.getElementById('line');
-const play=document.getElementById('play');
-let running=false,index=0,timer=null,fadeTimer=null;
-function wait(ms){return new Promise(resolve=>timer=setTimeout(resolve,ms))}
-async function run(){
- if(running)return;
- running=true;play.textContent='REPLAY';
- do{
-  const item=lines[index];
-  line.classList.remove('show');
-  await wait(1400);
-  line.innerHTML='<div class="ko" lang="ko">'+item[0]+'</div><div class="ru" lang="ru">'+item[1]+'</div>';
-  requestAnimationFrame(()=>line.classList.add('show'));
-  await wait(7600);
-  line.classList.remove('show');
-  await wait(1400);
-  index++;
- }while(index<lines.length&&running);
- running=false;index=0;play.textContent='PLAY';
+let paused=false,phase='idle',captionTimer=null,captionIndex=0,sequenceToken=0;
+const wait=ms=>new Promise(resolve=>{captionTimer=setTimeout(resolve,ms)});
+async function showCaptions(token){
+ phase='captions';
+ $('captionStage').style.visibility='visible';$('captionStage').style.opacity='1';
+ $('title').style.opacity='0';$('top').style.opacity='0';$('bottom').style.opacity='1';
+ video.pause();video.style.opacity='0';
+ for(let i=captionIndex;i<lines.length;i++){
+  if(token!==sequenceToken)return;
+  captionIndex=i;
+  const [ko,ru]=lines[i];
+  $('caption').classList.remove('show');
+  await wait(1400);if(token!==sequenceToken)return;
+  $('caption').innerHTML='<div class="ko" lang="ko"></div><div class="ru" lang="ru"></div>';
+  $('caption').querySelector('.ko').textContent=ko;
+  $('caption').querySelector('.ru').textContent=ru;
+  requestAnimationFrame(()=>$('caption').classList.add('show'));
+  await wait(7600);if(token!==sequenceToken)return;
+  $('caption').classList.remove('show');
+  await wait(1400);if(token!==sequenceToken)return;
+ }
+ captionIndex=0;
+ $('captionStage').style.opacity='0';
+ await wait(700);if(token!==sequenceToken)return;
+ $('captionStage').style.visibility='hidden';
+ await playVideo(token);
 }
-play.addEventListener('click',()=>{
- if(running){running=false;clearTimeout(timer);line.classList.remove('show');index=0;play.textContent='PLAY';return}
- run();
+async function playVideo(token){
+ phase='video';
+ try{
+  if(!video.src){video.src=VIDEO_SOURCE;video.load()}
+  if(video.readyState<2)await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error('video timeout')),30000);
+   video.addEventListener('canplay',()=>{clearTimeout(timer);resolve()},{once:true});
+   video.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('video error'))},{once:true});
+  });
+  if(token!==sequenceToken)return;
+  video.currentTime=0;video.style.opacity='1';await video.play();
+  $('connectionStatus').textContent='전투 영상 재생 중';
+ }catch(e){$('connectionStatus').textContent='전투 영상을 불러오지 못했습니다. PLAY를 눌러 다시 시도할 수 있습니다.'}
+}
+async function start(){
+ if(phase!=='idle'&&phase!=='ended')return;
+ const token=++sequenceToken;paused=false;
+ $('setup').style.display='none';$('play').textContent='PAUSE';
+ $('connectionStatus').textContent='배경음악 재생 중';
+ try{
+  if(!music.src){music.src=MUSIC_SOURCE;music.load()}
+  await music.play();
+  showCaptions(token);
+ }catch(e){$('connectionStatus').textContent='배경음악을 재생할 수 없습니다. 연결을 확인하고 PLAY를 눌러주세요.';phase='idle';$('setup').style.display='grid'}
+}
+$('begin').addEventListener('click',start);
+$('play').addEventListener('click',async()=>{
+ if(phase==='idle'||phase==='ended'){captionIndex=0;start();return}
+ if(!paused){
+  paused=true;music.pause();video.pause();$('play').textContent='PLAY';
+  ++sequenceToken;clearTimeout(captionTimer);
+ }else{
+  paused=false;$('play').textContent='PAUSE';
+  try{await music.play();if(phase==='video')await video.play();else showCaptions(++sequenceToken)}catch(e){}
+ }
 });
-document.getElementById('fullscreen').addEventListener('click',()=>{
- if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
- else document.exitFullscreen?.();
-});
+video.addEventListener('ended',()=>{phase='ended';$('play').textContent='PLAY';music.pause()});
+music.addEventListener('error',()=>{$('connectionStatus').textContent='배경음악 파일을 불러오지 못했습니다.'});
+$('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('setup').style.display==='none'){e.preventDefault();$('play').click()}});
 </script>
 </body>
 </html>
