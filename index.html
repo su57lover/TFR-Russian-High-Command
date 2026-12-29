@@ -27,6 +27,17 @@
 .field{border:1px solid var(--line);padding:14px;background:#10191e}.field label{display:block;font-size:10px;letter-spacing:.18em;color:#c1cccc;margin-bottom:10px}.hint{font-size:12px;color:#9ba9aa;line-height:1.6}.credit{font-size:10px;color:#839091;line-height:1.5;margin-top:8px}.credit a{color:#c7d2d2}
 .start{margin-top:20px;width:100%;padding:15px;background:#8f2029;border:0;color:white;font-weight:700;letter-spacing:.2em;cursor:pointer}.start:hover{background:#b52c32}
 .notice{font-size:11px;color:#9ba9aa;line-height:1.55;margin-top:16px}
+.broadcast-overlay{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .45s;font-family:Arial,"Noto Sans KR",sans-serif}
+.broadcast-overlay.active{opacity:1}
+.broadcast-top{position:absolute;top:0;left:0;right:0;padding:17px 4vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(3,8,12,.88),transparent);font-size:10px;letter-spacing:.2em;color:#e7ecec}
+.broadcast-top .network{font-weight:700}.broadcast-top b{color:#bd343b;padding:0 7px}.broadcast-top .edition{font-weight:700;color:#d6dddd}.broadcast-top i{font-style:normal;background:#a92730;color:white;padding:5px 8px;margin-left:8px}
+.broadcast-lower{position:absolute;left:0;right:0;bottom:7.5%;padding:16px 4vw 18px 5vw;background:linear-gradient(90deg,rgba(6,13,18,.96),rgba(6,13,18,.82) 70%,rgba(6,13,18,.22));border-left:5px solid #b52c32;text-shadow:0 1px 3px #000}
+.lower-kicker{font-size:10px;letter-spacing:.22em;color:#d7aeb0;font-weight:700;margin-bottom:8px}.lower-headline{font-size:clamp(21px,3.5vw,43px);font-weight:800;line-height:1.2;letter-spacing:-.025em}.lower-sub{font-size:clamp(10px,1.1vw,13px);color:#c2cccf;margin-top:7px;letter-spacing:.04em}
+.broadcast-ticker{position:absolute;bottom:0;left:0;right:0;height:38px;display:flex;align-items:center;gap:15px;background:#101a22;color:#e8eded;padding:0 4vw;font-size:11px;letter-spacing:.04em}
+.broadcast-ticker b{background:#a92730;padding:12px 13px;margin-left:-4vw;font-size:10px;letter-spacing:.13em}.broadcast-ticker span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.broadcast-ticker em{font-style:normal;color:#aebbc0;font-size:9px;letter-spacing:.14em}
+.map-inset{position:absolute;right:4vw;top:17%;width:min(27vw,330px);background:rgba(8,15,20,.94);border:1px solid rgba(223,232,232,.55);padding:9px;box-shadow:0 5px 28px #0008;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
+.map-inset.visible{opacity:1;transform:translateY(0)}.map-label{font-size:10px;letter-spacing:.18em;color:#f0f2ef;margin:0 0 7px}.map-label small{display:block;font-size:8px;color:#aebdc1;margin-top:3px}.map-inset img{display:block;width:100%;height:auto;max-height:175px;object-fit:contain;background:#dce3e5}.map-note{display:block;font-size:9px;color:#c1ccce;margin-top:6px;text-align:right}
+@media(max-width:600px){.broadcast-top{padding:13px 18px;font-size:8px}.broadcast-lower{bottom:10%;padding:12px 16px 13px 19px}.lower-kicker{font-size:8px}.lower-headline{font-size:clamp(18px,5vw,26px)}.lower-sub{font-size:9px}.broadcast-ticker{height:32px;padding:0 18px;font-size:9px}.broadcast-ticker b{padding:10px 8px;margin-left:-18px}.broadcast-ticker em{display:none}.map-inset{top:15%;right:14px;width:min(44vw,190px);padding:6px}.map-inset img{max-height:105px}.map-label{font-size:8px}.map-note{font-size:7px}}
 @media(max-width:600px){.top{padding:18px}.centerTitle{left:7vw;top:37%}.bottom{padding:14px 18px 20px}.live{font-size:9px}#caption{width:94vw;padding:14px}.ko{font-size:clamp(19px,5vw,28px)}}
 </style>
 </head>
@@ -36,6 +47,12 @@
  <header class="top" id="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
  <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
  <section id="captionStage"><div id="caption" aria-live="polite"></div></section>
+ <section class="broadcast-overlay" id="broadcastOverlay" aria-hidden="true">
+  <div class="broadcast-top"><span class="network">TFR ARCHIVE <b>·</b> EUROPEAN DESK</span><span class="edition">WAR REPORT <i>01</i></span></div>
+  <div class="map-inset" id="mapInset"><div class="map-label">EUROPE <small>GEOGRAPHIC OVERVIEW</small></div><img src="map.jpg" alt="TFR archive map of Europe"><span class="map-note">전선 표시 아님 · 지리 참고도</span></div>
+  <div class="broadcast-lower"><div class="lower-kicker" id="lowerKicker">SPECIAL REPORT · THE FIRST EUROPEAN WAR</div><div class="lower-headline" id="lowerHeadline">유럽 안보 질서의 변화</div><div class="lower-sub" id="lowerSub">TFR 가상 시나리오 · 러시아와 유럽 NATO의 충돌</div></div>
+  <div class="broadcast-ticker"><b>WAR REPORT</b><span id="broadcastTicker">미국의 제2차 내전으로 유럽 안보 구도가 변화하다</span><em>FICTIONAL SCENARIO</em></div>
+ </section>
  <footer class="bottom" id="bottom"><div class="controls"><button class="control" id="play" type="button">PLAY</button><span class="spacer"></span><button class="control" id="fullscreen" type="button">FULLSCREEN</button><a class="control" href="report.html" style="text-decoration:none">WAR REPORT</a></div></footer>
 </main>
 <section id="setup">
@@ -87,7 +104,7 @@ async function showCaptions(token){
  await playVideo(token);
 }
 async function playVideo(token){
- phase='video';
+ phase='video';$('broadcastOverlay').classList.add('active');$('broadcastOverlay').setAttribute('aria-hidden','false');activeMoment=-1;
  try{
   if(!video.src){video.src=VIDEO_SOURCE;video.load()}
   if(video.readyState<2)await new Promise((resolve,reject)=>{
@@ -122,7 +139,24 @@ $('play').addEventListener('click',async()=>{
   try{await music.play();if(phase==='video')await video.play();else showCaptions(++sequenceToken)}catch(e){}
  }
 });
-video.addEventListener('ended',()=>{phase='ended';$('play').textContent='PLAY';music.pause()});
+const reportMoments=[
+ {at:0,k:"THE FIRST EUROPEAN WAR · OPENING",h:"유럽 전쟁, 전면 충돌로 확대",s:"TFR 가상 시나리오 · 러시아와 유럽 NATO의 충돌",ticker:"미국의 제2차 내전 이후 달라진 유럽의 안보 구도",map:true},
+ {at:14,k:"BACKGROUND · EUROPEAN THEATER",h:"미국의 부재가 바꾼 유럽의 안보",s:"유럽 국가들은 독자적인 대응에 나서다",ticker:"전쟁의 배경과 유럽 각국의 대응을 살펴봅니다",map:false},
+ {at:32,k:"FIELD FOOTAGE · ARCHIVE",h:"우크라이나에서 시작된 전쟁",s:"게임 원본 영상 · 장면은 실제 전황 자료가 아닙니다",ticker:"아카이브 영상에 기반한 TFR 팬메이드 뉴스 구성",map:false},
+ {at:52,k:"MAP DESK · GEOGRAPHIC CONTEXT",h:"전쟁의 무대가 된 유럽",s:"참고 지도 · 실제 전선이나 점령 상황을 표시하지 않음",ticker:"지도는 지리 참고용이며 게임 내 전황을 반영하지 않습니다",map:true}
+];
+let activeMoment=-1;
+function updateBroadcast(){
+ if(phase!=='video'||!video||!Number.isFinite(video.currentTime))return;
+ const t=video.currentTime;
+ let idx=0;for(let i=0;i<reportMoments.length;i++){if(t>=reportMoments[i].at)idx=i}
+ if(idx===activeMoment)return;activeMoment=idx;
+ const m=reportMoments[idx];
+ $('lowerKicker').textContent=m.k;$('lowerHeadline').textContent=m.h;$('lowerSub').textContent=m.s;$('broadcastTicker').textContent=m.ticker;
+ $('mapInset').classList.toggle('visible',m.map);
+}
+video.addEventListener('timeupdate',updateBroadcast);
+video.addEventListener('ended',()=>{phase='ended';$('play').textContent='PLAY';music.pause();$('broadcastOverlay').classList.remove('active');$('mapInset').classList.remove('visible')});
 music.addEventListener('error',()=>{$('connectionStatus').textContent='배경음악 파일을 불러오지 못했습니다.'});
 $('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('setup').style.display==='none'){e.preventDefault();$('play').click()}});
