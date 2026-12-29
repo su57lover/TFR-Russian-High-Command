@@ -77,15 +77,14 @@ async function startWhenAvailable(){
  if(playing||loading||!started)return;
  if(!navigator.onLine){status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';return}
  loading=true;
- status.textContent='음성 파일과 영상 파일 연결 확인 중…';
+ status.textContent='영상과 음성을 동시에 불러오는 중…';
  video.muted=true;video.volume=0;music.volume=1;
  try{
    if(!music.src)music.src=MUSIC_SOURCE;
-   if(!musicRequested){musicRequested=true;music.load()}
-   await waitForMedia(music,'audio');
    if(!video.src)video.src=VIDEO_SOURCE;
+   if(!musicRequested){musicRequested=true;music.load()}
    if(!videoRequested){videoRequested=true;video.load()}
-   await waitForMedia(video,'video');
+   await Promise.all([waitForMedia(music,'audio',30000),waitForMedia(video,'video',30000)]);
    music.currentTime=0;video.currentTime=0;
    await Promise.all([music.play(),video.play()]);
    playing=true;status.textContent='CONNECTED · AUDIO + VIDEO SYNCHRONIZED';
@@ -93,7 +92,7 @@ async function startWhenAvailable(){
    $('play').textContent='PAUSE';video.style.opacity=1;raf=requestAnimationFrame(setProgress);
    if(retryTimer){clearInterval(retryTimer);retryTimer=null}
  }catch(e){
-   status.textContent='영상 연결이 지연되고 있어요. 중복 요청 없이 잠시 후 다시 시도합니다.';
+   status.textContent='미디어 연결이 지연되고 있어요. 연결을 확인한 뒤 자동으로 다시 시도합니다.';
    video.pause();music.pause();
    if(!navigator.onLine)status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';
  }finally{loading=false}
