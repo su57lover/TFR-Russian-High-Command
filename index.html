@@ -9,8 +9,8 @@
 :root{color-scheme:dark;--bg:#080d10;--line:rgba(210,225,226,.22);--red:#b52c32;--white:#e9eeee;--muted:#9ba9aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:var(--white);font-family:Arial,"Noto Sans KR",sans-serif}body{overflow:hidden}
 #screen{position:fixed;inset:0;background:#000;display:grid;place-items:center}
-#footage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#000;opacity:0;transition:opacity .8s;z-index:0;display:block;transform:scale(1.06)}
-@media (orientation:portrait){#footage{width:100vw;height:100dvh;object-fit:cover;transform:scale(1.32);object-position:center center}}\n#screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 45%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 35%,rgba(0,0,0,.3));z-index:1}
+#footage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#000;opacity:0;transition:opacity .8s;z-index:0;display:block;transform:scale(1.06);border:0;outline:0}
+@media (orientation:portrait){#footage{width:100vw;height:100dvh;object-fit:cover;transform:scale(1.65);object-position:center center}}\n#screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 45%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 35%,rgba(0,0,0,.3));z-index:1}
 .top{position:absolute;z-index:3;top:0;left:0;right:0;padding:24px 4vw;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;transition:opacity .5s}
 .brand{font-size:11px;letter-spacing:.24em;color:#d5dddd}.brand b{display:block;font-size:clamp(18px,2.3vw,30px);letter-spacing:.12em;color:#fff;margin-top:7px}
 .live{font-size:10px;letter-spacing:.2em;border:1px solid var(--line);padding:9px 12px;background:rgba(7,12,15,.78)}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red)}
@@ -76,7 +76,7 @@ async function showCaptions(token){
   $('caption').querySelector('.ko').textContent=ko;
   $('caption').querySelector('.ru').textContent=ru;
   requestAnimationFrame(()=>$('caption').classList.add('show'));
-  await wait(1200);if(token!==sequenceToken)return;
+  await wait(1500);if(token!==sequenceToken)return;
   $('caption').classList.remove('show');
   await wait(300);if(token!==sequenceToken)return;
  }
