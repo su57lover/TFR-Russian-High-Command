@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#080d10;--panel:rgba(7,12,15,.78);--line:rgba(210,225,226,.22);--red:#b52c32;--white:#e9eeee;--muted:#9ba9aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans KR",sans-serif}body{overflow:hidden}
 #screen{position:fixed;inset:0;background:#050809;display:grid;place-items:center}
-#footage{position:absolute;width:100%;height:100%;object-fit:contain;background:#050809;opacity:0;transition:opacity .8s}
+#footage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#050809;opacity:0;transition:opacity .8s}
 #screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 45%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 35%,rgba(0,0,0,.3))}
 #shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.55) 100%);pointer-events:none;z-index:1}
 .top{position:absolute;z-index:3;top:0;left:0;right:0;padding:24px 4vw;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
@@ -17,7 +17,11 @@
 .live{font-size:10px;letter-spacing:.2em;border:1px solid var(--line);padding:9px 12px;background:var(--panel)}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red)}
 .centerTitle{position:absolute;z-index:3;left:7vw;top:34%;max-width:850px;text-shadow:0 3px 22px #000;pointer-events:none}
 .kicker{font-size:11px;letter-spacing:.35em;color:#d2b7b7;margin-bottom:18px}.centerTitle h1{font-size:clamp(38px,7vw,100px);line-height:.94;letter-spacing:.035em;margin:0;font-weight:800}.centerTitle p{font-size:clamp(12px,1.5vw,17px);letter-spacing:.18em;color:#c2cccc;margin-top:22px}
-.caption{position:absolute;z-index:3;bottom:17%;left:7vw;right:7vw;text-align:center;font-size:clamp(16px,2.2vw,27px);font-weight:600;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s}
+.caption{position:absolute;z-index:3;bottom:17%;left:50%;transform:translateX(-50%);width:min(900px,88vw);max-height:38vh;overflow:auto;text-align:left;padding:16px 20px;background:rgba(3,8,11,.82);border:1px solid rgba(220,230,230,.28);backdrop-filter:blur(8px);text-shadow:0 2px 10px #000;opacity:0;transition:opacity .25s}
+.caption .ru{font-size:clamp(14px,1.7vw,20px);line-height:1.55;color:#fff;font-weight:600}
+.caption .ko{font-size:clamp(13px,1.45vw,17px);line-height:1.6;color:#cbd5d5;margin-top:9px}
+.caption .tag{font-size:9px;letter-spacing:.2em;color:#d39a9a;margin-bottom:8px}
+@media(max-width:600px){.caption{bottom:22%;width:92vw;max-height:34vh;padding:12px 14px}}
 .bottom{position:absolute;z-index:4;bottom:0;left:0;right:0;padding:18px 4vw 24px;background:linear-gradient(transparent,rgba(0,0,0,.88));}
 .meta{display:flex;justify-content:space-between;gap:14px;color:#aebaba;font-size:10px;letter-spacing:.18em;margin-bottom:12px}.track{height:3px;background:rgba(255,255,255,.22);cursor:pointer}.progress{height:100%;width:0;background:#d8dddd}
 .controls{display:flex;align-items:center;gap:14px;margin-top:13px}.control{border:1px solid var(--line);background:rgba(10,15,18,.72);color:#fff;padding:9px 13px;font-size:11px;letter-spacing:.12em;cursor:pointer}.control:hover{background:#263137}.time{font-variant-numeric:tabular-nums;color:#c3cccc;font-size:11px}.spacer{flex:1}
@@ -87,8 +91,12 @@ async function startWhenAvailable(){
    if(!videoRequested){videoRequested=true;video.load()}
    await Promise.all([waitForMedia(music,'audio',30000),waitForMedia(video,'video',30000)]);
    music.currentTime=0;video.currentTime=0;
-   await Promise.all([music.play(),video.play()]);
-   playing=true;status.textContent='CONNECTED · AUDIO + VIDEO SYNCHRONIZED';
+   await music.play();
+   $('caption').innerHTML="<div class=\"tag\">OFFICIAL ADDRESS · 24 FEBRUARY 2022</div>\n<div class=\"ru\" lang=\"ru\">«В связи с этим мною принято решение о проведении специальной военной операции. Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима. При этом в наши планы не входит оккупация украинских территорий».</div>\n<div class=\"ko\" lang=\"ko\">“이에 따라 특별군사작전을 실시하기로 결정했습니다. 그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다. 다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.”</div>";
+   $('caption').style.opacity=1;
+   await new Promise(resolve=>setTimeout(resolve,1200));
+   await video.play();
+   playing=true;status.textContent='CONNECTED · SPEECH FIRST · BILINGUAL CAPTIONS';
    $('setup').style.display='none';$('title').style.opacity=0;
    $('play').textContent='PAUSE';video.style.opacity=1;raf=requestAnimationFrame(setProgress);
    if(retryTimer){clearInterval(retryTimer);retryTimer=null}
@@ -116,7 +124,7 @@ music.addEventListener('loadedmetadata',()=>{$('clock').textContent='00:00 / '+f
 video.addEventListener('error',()=>{$('trackName').textContent='VIDEO LOAD ERROR'});
 music.addEventListener('error',()=>{$('trackName').textContent='SPEECH AUDIO LOAD ERROR'});
 music.addEventListener('timeupdate',()=>{if(playing&&Number.isFinite(video.duration)&&Math.abs(video.currentTime-music.currentTime)>0.35)video.currentTime=Math.min(music.currentTime,Math.max(0,video.duration-0.05))});
-music.addEventListener('ended',()=>{video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
+music.addEventListener('ended',()=>{video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf);$('caption').style.opacity=0});
 video.addEventListener('ended',()=>{music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
 
 </script>
