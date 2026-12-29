@@ -54,9 +54,11 @@ const video=$('footage'),music=$('music');
 const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4";
 const MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6_%5Bcut_198sec%5D.mp3";
 const lines=[
- ["이에 따라 특별군사작전을 실시하기로 결정했습니다.","В связи с этим мною принято решение о проведении специальной военной операции."],
- ["그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다.","Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима."],
- ["다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.","При этом в наши планы не входит оккупация украинских территорий."]
+ ["푸틴은 돈바스 주민들이 8년 동안 키이우 정권의 박해와 폭력에 시달렸다고 주장했습니다.","Путин заявил, что жители Донбасса на протяжении восьми лет подвергались издевательствам и насилию со стороны киевского режима."],
+ ["그는 도네츠크와 루한스크의 요청을 언급하며, 러시아가 이들을 보호해야 한다고 말했습니다.","Он сослался на просьбы Донецкой и Луганской народных республик и заявил, что Россия должна их защитить."],
+ ["이를 명분으로 특별군사작전을 시작한다고 발표했습니다.","Под этим предлогом он объявил о начале специальной военной операции."],
+ ["또한 우크라이나의 '비무장화와 탈나치화'를 작전 목표로 내세웠습니다.","Он также назвал целями операции «демилитаризацию» и «денацификацию» Украины."],
+ ["이는 푸틴이 밝힌 전쟁 명분이며, 발언의 주장이 모두 사실로 확인됐다는 뜻은 아닙니다.","Это изложенные Путиным обоснования войны; они не означают, что все его утверждения были подтверждены."]
 ];
 let paused=false,phase='idle',captionTimer=null,captionIndex=0,sequenceToken=0;
 const wait=ms=>new Promise(resolve=>{captionTimer=setTimeout(resolve,ms)});
@@ -70,18 +72,18 @@ async function showCaptions(token){
   captionIndex=i;
   const [ko,ru]=lines[i];
   $('caption').classList.remove('show');
-  await wait(1400);if(token!==sequenceToken)return;
+  await wait(650);if(token!==sequenceToken)return;
   $('caption').innerHTML='<div class="ko" lang="ko"></div><div class="ru" lang="ru"></div>';
   $('caption').querySelector('.ko').textContent=ko;
   $('caption').querySelector('.ru').textContent=ru;
   requestAnimationFrame(()=>$('caption').classList.add('show'));
-  await wait(7600);if(token!==sequenceToken)return;
+  await wait(3900);if(token!==sequenceToken)return;
   $('caption').classList.remove('show');
   await wait(1400);if(token!==sequenceToken)return;
  }
  captionIndex=0;
  $('captionStage').style.opacity='0';
- await wait(700);if(token!==sequenceToken)return;
+ await wait(650);if(token!==sequenceToken)return;
  $('captionStage').style.visibility='hidden';
  await playVideo(token);
 }
