@@ -42,7 +42,7 @@
  <div class="setupCard">
   <h2>THE FIRST EUROPEAN WAR</h2>
   <p class="sub">TFR cinematic archive · Russian High Command</p>
-  <div class="field"><label>ARCHIVE PRESENTATION</label><div class="hint">배경음악과 연설 자막이 먼저 재생되며, 자막이 끝나면 전투 영상이 이어집니다.</div><div class="credit">Original footage source: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>.</div></div>
+  <div class="field"><label>ARCHIVE PRESENTATION</label><div class="hint">배경음악과 연설 자막이 먼저 재생되며, 자막이 끝나면 전투 영상이 이어집니다.</div><div class="credit">Speech source: <a href="https://commons.wikimedia.org/wiki/File:Voice_of_Vladimir_Putin_(24.2.2022).ogg" target="_blank" rel="noopener">Wikimedia Commons · Voice of Vladimir Putin (24.2.2022), CC BY 4.0</a>.<br>Original footage source: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>.</div></div>
   <button class="start" id="begin">START PRESENTATION</button>
   <p class="notice" id="connectionStatus" role="status" aria-live="polite">시작 버튼을 누르면 배경음악과 자막이 시작됩니다.</p>
  </div>
@@ -54,11 +54,10 @@ const video=$('footage'),music=$('music');
 const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4";
 const MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6_%5Bcut_198sec%5D.mp3";
 const lines=[
- ["푸틴은 돈바스 주민들이 8년 동안 키이우 정권의 박해와 폭력에 시달렸다고 주장했습니다.","Путин заявил, что жители Донбасса на протяжении восьми лет подвергались издевательствам и насилию со стороны киевского режима."],
- ["그는 도네츠크와 루한스크의 요청을 언급하며, 러시아가 이들을 보호해야 한다고 말했습니다.","Он сослался на просьбы Донецкой и Луганской народных республик и заявил, что Россия должна их защитить."],
- ["이를 명분으로 특별군사작전을 시작한다고 발표했습니다.","Под этим предлогом он объявил о начале специальной военной операции."],
- ["또한 우크라이나의 '비무장화와 탈나치화'를 작전 목표로 내세웠습니다.","Он также назвал целями операции «демилитаризацию» и «денацификацию» Украины."],
- ["이는 푸틴이 밝힌 전쟁 명분이며, 발언의 주장이 모두 사실로 확인됐다는 뜻은 아닙니다.","Это изложенные Путиным обоснования войны; они не означают, что все его утверждения были подтверждены."]
+ ["이와 관련하여, 유엔 헌장 제51조 제7항에 따라, 러시아 연방평의회의 승인을 얻고 도네츠크 인민공화국 및 루간스크 인민공화국과의 우호·상호원조 조약을 이행하기 위해, 특별군사작전을 실시하기로 결정했습니다.","В этой связи, в соответствии со статьей 51, частью 7 Устава ООН, с санкции Совета Федерации России и во исполнение договоров о дружбе и взаимопомощи с Донецкой Народной Республикой и Луганской Народной Республикой, мною принято решение о проведении специальной военной операции."],
+ ["그 목적은 8년 동안 키이우 정권으로부터 학대와 집단학살을 당했다고 주장되는 사람들을 보호하는 것입니다.","Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима."],
+ ["이를 위해 우리는 우크라이나의 비무장화와 비나치화를 추구할 것입니다. 그리고 민간인을 상대로 수많은 유혈 범죄를 저지른 자들을 법의 심판대에 세울 것입니다.","Для этого мы будем стремиться к демилитаризации и денацификации Украины, а также к преданию суду тех, кто совершил многочисленные кровавые преступления против мирных жителей."],
+ ["우리의 계획에는 우크라이나 영토의 점령이 포함되어 있지 않습니다.","В наши планы не входит оккупация украинских территорий."]
 ];
 let paused=false,phase='idle',captionTimer=null,captionIndex=0,sequenceToken=0;
 const wait=ms=>new Promise(resolve=>{captionTimer=setTimeout(resolve,ms)});
@@ -77,7 +76,7 @@ async function showCaptions(token){
   $('caption').querySelector('.ko').textContent=ko;
   $('caption').querySelector('.ru').textContent=ru;
   requestAnimationFrame(()=>$('caption').classList.add('show'));
-  await wait(950);if(token!==sequenceToken)return;
+  await wait(1000);if(token!==sequenceToken)return;
   $('caption').classList.remove('show');
   await wait(300);if(token!==sequenceToken)return;
  }
