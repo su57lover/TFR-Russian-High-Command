@@ -80,7 +80,7 @@ async function startWhenAvailable(){
  if(playing||loading||!started)return;
  if(!navigator.onLine){status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';return}
  loading=true;
- status.textContent='영상과 음성을 동시에 불러오는 중…';
+ status.textContent='스피치 음성을 불러오는 중…';
  music.volume=1;
  try{
    if(!music.src)music.src=MUSIC_SOURCE;
@@ -88,14 +88,14 @@ async function startWhenAvailable(){
    await waitForMedia(music,'audio',30000);
    music.currentTime=0;
    await music.play();
-   $('caption').innerHTML="<div class=\"tag\">OFFICIAL ADDRESS · 24 FEBRUARY 2022</div>\n<div class=\"ru\" lang=\"ru\">«В связи с этим мною принято решение о проведении специальной военной операции. Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима. При этом в наши планы не входит оккупация украинских территорий».</div>\n<div class=\"ko\" lang=\"ko\">“이에 따라 특별군사작전을 실시하기로 결정했습니다. 그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다. 다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.”</div>";
+   $('caption').innerHTML="<div class=\"tag\">OFFICIAL ADDRESS · 24 FEBRUARY 2022</div>\n<div class=\"ko\" lang=\"ko\">이에 따라 특별군사작전을 실시하기로 결정했습니다. 그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다. 다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.</div>\n<div class=\"ru\" lang=\"ru\">«В связи с этим мною принято решение о проведении специальной военной операции. Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима. При этом в наши планы не входит оккупация украинских территорий».</div>";
    $('caption').style.opacity=1;
    playing=true;status.textContent='CONNECTED · SPEECH + RUSSIAN ORIGINAL';
    $('setup').style.display='none';
    $('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress);
    if(retryTimer){clearInterval(retryTimer);retryTimer=null}
  }catch(e){
-   status.textContent='미디어 연결이 지연되고 있어요. 연결을 확인한 뒤 자동으로 다시 시도합니다.';
+   status.textContent='음성 연결이 지연되고 있어요. 연결을 확인한 뒤 자동으로 다시 시도합니다.';
    music.pause();
    if(!navigator.onLine)status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';
  }finally{loading=false}
