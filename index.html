@@ -9,19 +9,19 @@
 :root{color-scheme:dark;--bg:#080d10;--panel:rgba(7,12,15,.78);--line:rgba(210,225,226,.22);--red:#b52c32;--white:#e9eeee;--muted:#9ba9aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans KR",sans-serif}body{overflow:hidden}
 #screen{position:fixed;inset:0;background:#050809;display:grid;place-items:center}
-#footage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#050809;opacity:0;transition:opacity .8s}
-#screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 45%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 35%,rgba(0,0,0,.3))}
-#shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.55) 100%);pointer-events:none;z-index:1}
+#footage{display:none}
+#screen:after{content:none}
+#shade{display:none}
 .top{position:absolute;z-index:3;top:0;left:0;right:0;padding:24px 4vw;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .brand{font-size:11px;letter-spacing:.24em;color:#d5dddd}.brand b{display:block;font-size:clamp(18px,2.3vw,30px);letter-spacing:.12em;color:#fff;margin-top:7px}
 .live{font-size:10px;letter-spacing:.2em;border:1px solid var(--line);padding:9px 12px;background:var(--panel)}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red)}
-.centerTitle{position:absolute;z-index:3;left:7vw;top:34%;max-width:850px;text-shadow:0 3px 22px #000;pointer-events:none}
+.centerTitle{display:none}
 .kicker{font-size:11px;letter-spacing:.35em;color:#d2b7b7;margin-bottom:18px}.centerTitle h1{font-size:clamp(38px,7vw,100px);line-height:.94;letter-spacing:.035em;margin:0;font-weight:800}.centerTitle p{font-size:clamp(12px,1.5vw,17px);letter-spacing:.18em;color:#c2cccc;margin-top:22px}
-.caption{position:absolute;z-index:3;bottom:17%;left:50%;transform:translateX(-50%);width:min(900px,88vw);max-height:38vh;overflow:auto;text-align:left;padding:16px 20px;background:rgba(3,8,11,.82);border:1px solid rgba(220,230,230,.28);backdrop-filter:blur(8px);text-shadow:0 2px 10px #000;opacity:0;transition:opacity .25s}
-.caption .ru{font-size:clamp(14px,1.7vw,20px);line-height:1.55;color:#fff;font-weight:600}
-.caption .ko{font-size:clamp(13px,1.45vw,17px);line-height:1.6;color:#cbd5d5;margin-top:9px}
-.caption .tag{font-size:9px;letter-spacing:.2em;color:#d39a9a;margin-bottom:8px}
-@media(max-width:600px){.caption{bottom:22%;width:92vw;max-height:34vh;padding:12px 14px}}
+.caption{position:absolute;z-index:3;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(1000px,86vw);max-height:70vh;overflow:auto;text-align:center;padding:24px 28px;background:transparent;border:0;backdrop-filter:none;text-shadow:none;opacity:0;transition:opacity .3s}
+.caption .ru{font-size:clamp(12px,1.25vw,16px);line-height:1.65;color:#879092;font-weight:400;margin-top:20px}
+.caption .ko{font-size:clamp(19px,2.7vw,34px);line-height:1.65;color:#f1f3f3;margin-top:0;font-weight:500}
+.caption .tag{font-size:10px;letter-spacing:.22em;color:#a6b0b0;margin-bottom:22px}
+@media(max-width:600px){.caption{width:92vw;max-height:68vh;padding:16px 10px}}
 .bottom{position:absolute;z-index:4;bottom:0;left:0;right:0;padding:18px 4vw 24px;background:linear-gradient(transparent,rgba(0,0,0,.88));}
 .meta{display:flex;justify-content:space-between;gap:14px;color:#aebaba;font-size:10px;letter-spacing:.18em;margin-bottom:12px}.track{height:3px;background:rgba(255,255,255,.22);cursor:pointer}.progress{height:100%;width:0;background:#d8dddd}
 .controls{display:flex;align-items:center;gap:14px;margin-top:13px}.control{border:1px solid var(--line);background:rgba(10,15,18,.72);color:#fff;padding:9px 13px;font-size:11px;letter-spacing:.12em;cursor:pointer}.control:hover{background:#263137}.time{font-variant-numeric:tabular-nums;color:#c3cccc;font-size:11px}.spacer{flex:1}
@@ -37,7 +37,7 @@
 </head>
 <body>
 <main id="screen">
-  <video id="footage" playsinline muted preload="none"></video><div id="shade"></div>
+  <div id="shade"></div>
   <header class="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
   <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
   <div class="caption" id="caption"></div>
@@ -47,8 +47,7 @@
  <div class="setupCard">
   <h2>THE FIRST EUROPEAN WAR</h2>
   <p class="sub">TFR cinematic archive · Russian High Command</p>
-  <div class="field wide"><label>ARCHIVE FOOTAGE</label><div class="hint">Source clip is embedded in the presentation and plays silently.</div><div class="credit">Original post: <a href="https://m.fmkorea.com/best/7842859880" target="_blank" rel="noopener">FMKorea · source post</a>.</div></div>
-  <div class="field wide"><label>SPEECH AUDIO</label><div class="hint">Your newly uploaded cut MP3 is paired with the silent video. Both start together.</div></div>
+  <div class="field wide"><label>SPEECH AUDIO</label><div class="hint">검은 화면에 한국어 발언문과 작은 러시아어 원문을 표시합니다.</div></div>
   <button class="start" id="begin">START PRESENTATION</button>
   <p class="notice" id="connectionStatus" role="status" aria-live="polite">Press START to begin. If the connection is unavailable, this screen will wait and retry automatically.</p>
  </div>
@@ -57,24 +56,23 @@
 <audio id="music" preload="none"></audio>
 <script>
 const $=id=>document.getElementById(id);
-const video=$('footage'),music=$('music');
-const VIDEO_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/7842859880_486616_f7a16aaf17f10dfd3af6705fd38bf216.h264.mp4",MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6_%5Bcut_198sec%5D.mp3";
+const music=$('music');
+const MUSIC_SOURCE="https://raw.githubusercontent.com/su57lover/TFR-Russian-High-Command/main/%F0%9D%9A%83%F0%9D%9A%98%20%F0%9D%9A%82%F0%9D%9A%8E%F0%9D%9A%9B%F0%9D%9A%9F%F0%9D%9A%8E%20%F0%9D%9A%81%F0%9D%9A%9E%F0%9D%9A%9C%F0%9D%9A%9C%F0%9D%9A%92%F0%9D%9A%8A%20%20%F0%9D%9A%82%F0%9D%99%B2%F0%9D%99%BF%20-%20%F0%9D%9F%BB%F0%9D%9F%B6%F0%9D%9F%B6%F0%9D%9F%B6_%5Bcut_198sec%5D.mp3";
 let playing=false,raf=0,started=false,retryTimer=null;
 const status=$('connectionStatus');
 const fmt=t=>{if(!Number.isFinite(t))return'00:00';let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 function setProgress(){const d=music.duration||0,t=music.currentTime||0;$('progress').style.width=(d?t/d*100:0)+'%';$('clock').textContent=fmt(t)+' / '+fmt(d);if(playing)raf=requestAnimationFrame(setProgress)}
-let loading=false,videoRequested=false,musicRequested=false;
-function waitForMedia(el,kind,timeoutMs=25000){
+let loading=false,musicRequested=false;
+function waitForMedia(el,kind,timeoutMs=30000){
  return new Promise((resolve,reject)=>{
   if(el.readyState>=2){resolve();return}
   let done=false;
-  const cleanup=()=>{clearTimeout(timer);el.removeEventListener('canplay',ok);el.removeEventListener('error',bad)};
+  const cleanup=()=>{clearTimeout(timer);el.removeEventListener("canplay",ok);el.removeEventListener("error",bad)};
   const finish=(fn,v)=>{if(done)return;done=true;cleanup();fn(v)};
   const ok=()=>finish(resolve);
-  const bad=()=>finish(reject,new Error(kind+' load failed'));
-  const timer=setTimeout(()=>finish(reject,new Error(kind+' timed out')),timeoutMs);
-  el.addEventListener('canplay',ok,{once:true});
-  el.addEventListener('error',bad,{once:true});
+  const bad=()=>finish(reject,new Error(kind+" load failed"));
+  const timer=setTimeout(()=>finish(reject,new Error(kind+" timed out")),timeoutMs);
+  el.addEventListener("canplay",ok,{once:true});el.addEventListener("error",bad,{once:true});
   if(el.networkState===HTMLMediaElement.NETWORK_EMPTY)el.load();
  });
 }
@@ -83,26 +81,22 @@ async function startWhenAvailable(){
  if(!navigator.onLine){status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';return}
  loading=true;
  status.textContent='영상과 음성을 동시에 불러오는 중…';
- video.muted=true;video.volume=0;music.volume=1;
+ music.volume=1;
  try{
    if(!music.src)music.src=MUSIC_SOURCE;
-   if(!video.src)video.src=VIDEO_SOURCE;
    if(!musicRequested){musicRequested=true;music.load()}
-   if(!videoRequested){videoRequested=true;video.load()}
-   await Promise.all([waitForMedia(music,'audio',30000),waitForMedia(video,'video',30000)]);
-   music.currentTime=0;video.currentTime=0;
+   await waitForMedia(music,'audio',30000);
+   music.currentTime=0;
    await music.play();
    $('caption').innerHTML="<div class=\"tag\">OFFICIAL ADDRESS · 24 FEBRUARY 2022</div>\n<div class=\"ru\" lang=\"ru\">«В связи с этим мною принято решение о проведении специальной военной операции. Её цель — защита людей, которые на протяжении восьми лет подвергаются издевательствам, геноциду со стороны киевского режима. При этом в наши планы не входит оккупация украинских территорий».</div>\n<div class=\"ko\" lang=\"ko\">“이에 따라 특별군사작전을 실시하기로 결정했습니다. 그 목적은 키이우 정권으로부터 8년 동안 박해와 집단학살을 당했다고 주장하는 사람들을 보호하는 것입니다. 다만 우크라이나 영토를 점령하는 것은 우리의 계획에 포함되어 있지 않습니다.”</div>";
    $('caption').style.opacity=1;
-   await new Promise(resolve=>setTimeout(resolve,1200));
-   await video.play();
-   playing=true;status.textContent='CONNECTED · SPEECH FIRST · BILINGUAL CAPTIONS';
-   $('setup').style.display='none';$('title').style.opacity=0;
-   $('play').textContent='PAUSE';video.style.opacity=1;raf=requestAnimationFrame(setProgress);
+   playing=true;status.textContent='CONNECTED · SPEECH + RUSSIAN ORIGINAL';
+   $('setup').style.display='none';
+   $('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress);
    if(retryTimer){clearInterval(retryTimer);retryTimer=null}
  }catch(e){
    status.textContent='미디어 연결이 지연되고 있어요. 연결을 확인한 뒤 자동으로 다시 시도합니다.';
-   video.pause();music.pause();
+   music.pause();
    if(!navigator.onLine)status.textContent='인터넷 연결 대기 중… 연결이 복구되면 자동으로 재시도합니다.';
  }finally{loading=false}
 }
@@ -114,18 +108,15 @@ $('begin').addEventListener('click',()=>{
  window.addEventListener('online',startWhenAvailable);
  if(!retryTimer)retryTimer=setInterval(()=>{if(!playing&&!loading)startWhenAvailable()},20000);
 });
-$('play').addEventListener('click',async()=>{if(playing){video.pause();music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{const t=music.currentTime||0;video.currentTime=Math.min(t,Math.max(0,(video.duration||t)-0.05));await Promise.all([music.play(),video.play()]);playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){status.textContent='재생을 다시 시작하려면 PLAY를 한 번 더 눌러주세요.'}}});
+$('play').addEventListener('click',async()=>{if(playing){video.pause();music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)}else{try{await music.play();playing=true;$('play').textContent='PAUSE';raf=requestAnimationFrame(setProgress)}catch(e){status.textContent='재생을 다시 시작하려면 PLAY를 한 번 더 눌러주세요.'}}});
 $('mute').disabled=false;$('mute').textContent='SPEECH: ON';
 $('mute').addEventListener('click',()=>{music.muted=!music.muted;$('mute').textContent='SPEECH: '+(music.muted?'OFF':'ON')});
-$('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();const t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration;music.currentTime=t;if(Number.isFinite(video.duration))video.currentTime=Math.min(t,video.duration)});
+$('seek').addEventListener('click',e=>{if(!music.duration)return;const r=e.currentTarget.getBoundingClientRect();const t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*music.duration;music.currentTime=t});
 $('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('setup').style.display==='none'){e.preventDefault();$('play').click()}});
 music.addEventListener('loadedmetadata',()=>{$('clock').textContent='00:00 / '+fmt(music.duration)});
-video.addEventListener('error',()=>{$('trackName').textContent='VIDEO LOAD ERROR'});
 music.addEventListener('error',()=>{$('trackName').textContent='SPEECH AUDIO LOAD ERROR'});
-music.addEventListener('timeupdate',()=>{if(playing&&Number.isFinite(video.duration)&&Math.abs(video.currentTime-music.currentTime)>0.35)video.currentTime=Math.min(music.currentTime,Math.max(0,video.duration-0.05))});
-music.addEventListener('ended',()=>{video.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf);$('caption').style.opacity=0});
-video.addEventListener('ended',()=>{music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
+music.addEventListener('ended',()=>{playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf);$('caption').style.opacity=0});
 
 </script>
 </body>
