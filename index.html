@@ -33,7 +33,7 @@
 </head>
 <body>
 <main id="screen">
-  <video id="footage" playsinline muted preload="auto"></video><div id="shade"></div>
+  <video id="footage" playsinline muted preload="none"></video><div id="shade"></div>
   <header class="top"><div class="brand">TFR · RUSSIAN HIGH COMMAND<b>EUROPEAN THEATER</b></div><div class="live"><span class="dot"></span>ARCHIVE PRESENTATION</div></header>
   <section class="centerTitle" id="title"><div class="kicker">THE FIRE RISES · HISTORICAL SCENARIO</div><h1>THE FIRST<br>EUROPEAN WAR</h1><p>ЕВРОПЕЙСКАЯ ВОЙНА · 1EW</p></section>
   <div class="caption" id="caption"></div>
@@ -50,6 +50,7 @@
  </div>
 </section>
 
+<audio id="music" preload="none"></audio>
 <script>
 const $=id=>document.getElementById(id);
 const video=$('footage'),music=$('music');
@@ -119,6 +120,5 @@ music.addEventListener('ended',()=>{video.pause();playing=false;$('play').textCo
 video.addEventListener('ended',()=>{music.pause();playing=false;$('play').textContent='PLAY';cancelAnimationFrame(raf)});
 
 </script>
-<audio id="music" preload="auto"></audio>
 </body>
 </html>
